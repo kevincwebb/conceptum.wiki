@@ -24,6 +24,8 @@ As we choose concepts, create questions, etc., we'll need some mechanism for CI 
 
 As a piece of content changes, we don't want to simply overwrite its previous versions.  Instead, we should keep them around, in case we ever want to revert to (or just view) past version.
 
+[Reversion](https://github.com/etianen/django-reversion) Seems like a good candidate that's up to date and [easily available](http://packages.ubuntu.com/trusty/python-django-reversion).
+
 #### Email / Direct contact
 
 CI development will periodically require us to solicit responses from students, experts, etc.  We need a mechanism for emailing questions and recording responses.  This will also be useful when the CI is finished, for deploying the CI to classes.
