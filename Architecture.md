@@ -28,8 +28,23 @@ As a piece of content changes, we don't want to simply overwrite its previous ve
 
 CI development will periodically require us to solicit responses from students, experts, etc.  We need a mechanism for emailing questions and recording responses.  This will also be useful when the CI is finished, for deploying the CI to classes.
 
-### CI Core?
-classification
+#### Exam / survey
+
+We need to model and manipulate exams that consist of one or more questions.  This could be used to represent CIs and probably also for surveys.
+
+### CI-specific / Core CI apps:
+
+#### Classification and topic establishment (stage 1)
+
+Provides the necessary tools for CI contributors to indicate important topics, concepts, and questions.  Should allow them to vote/discuss their selections and ultimately classify them into modules.
+
+#### Interviews identifying expert vs. novice thinking (stages 2-3)
+
+Allows contributors/interviewers to record their data/metadata and uses direct contact to survey students to collect survey responses regarding their understanding / interpretation of concepts.
+
+#### CI creation/validation/analysis (stages 4-6)
+
+Provides tools for creating and editing a CI, manipulating validation information, and analyzing CI results.  This marks the steady-state behavior of the platform, since steps 4-6 are iterative.
 
 ### Other important functionality:
 
