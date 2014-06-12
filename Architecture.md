@@ -14,7 +14,7 @@ When users attempt to access the site, they should be limited in what they can s
 
 #### Voting
 
-As we choose concepts, create questions, etc., we'll need some mechanism for differentiating content quality.  CI contributors voting seems like a natural way to do choose among multiple options.  Might also include a mechanism for requiring votes for consensus (e.g., every contributor must agree before moving on to the next development stage). 
+As we choose concepts, create questions, etc., we'll need some mechanism for differentiating content quality.  CI contributors voting seems like a natural way to do choose among multiple options.  Might also include a mechanism for requiring votes for consensus (e.g., every contributor must agree before moving on to the next development stage). We also might want to investigate adding a Delphi Process (perhaps making it a standalone app). At least 4 CIs have used it to poll experts on relevant concepts, and it seems to be the preferred method of conducting that.
 
 #### Commenting
 
