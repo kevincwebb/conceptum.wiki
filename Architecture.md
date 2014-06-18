@@ -18,7 +18,7 @@ As we choose concepts, create questions, etc., we'll need some mechanism for dif
 
 #### Commenting
 
-As we choose concepts, create questions, etc., we'll need some mechanism for CI contributors to discuss **why** they think content is/isn't acceptable.
+As we choose concepts, create questions, etc., we'll need some mechanism for CI contributors to discuss **why** they think content is/isn't acceptable. Comments will be threaded, and there will most probably be a single page (consistent for anything that can be commented on) for people to discuss. Think of it as the commenting page on Reddit.
 
 #### Versioning
 
