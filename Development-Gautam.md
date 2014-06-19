@@ -22,6 +22,14 @@ url(r'^(?P<exam_id>\d+)/discuss/$',views.discuss, name='discuss'),
 ```
 Would call `discuss` with an argument of `exam_id=2`.
 
+Django supports the opposite operation through `reverse()`, which takes a function (specified as a string!) and arguments and constructs a URL based on filling in a regex pattern. For example:
+
+```python
+exam_num=3
+reverse('discuss', args=exam_num)
+```
+would construct `/exams/3/discuss`
+
 ##### The Lowdown on Template Loading: project/app/templates/app/dont_do_this.html
 
 Coming Soon.
