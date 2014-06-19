@@ -13,7 +13,7 @@ Normally, if we wanted to import `bar.py` from a directory `foo`, we would write
 
 Note that single-quoted strings are immutable (equivalent of Lisp symbols), which might make Django's string-to-module mapping a bit more intuitive. We give Django the *symbol* that represents a particular function, and it resolves it into a *path* using whatever voodoo necessary. You could also think of it like DNS.
 
-##### Relationship between URL dispatch regexes and URL reverse functions
+##### URL Dispatch and Reverse Functions Require Symmetry
 
 Coming Soon.
 
