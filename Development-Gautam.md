@@ -43,4 +43,5 @@ This is a potential bug! Now `django_comments` **must** pass an argument to fill
 #/exams/1/discuss
 url(r'^d+/comments/',include('django_comments.urls'),
 ```
+Because regexes search the entire URL, we can get away with just `'r'^comments/'`. However, this is less specific, so it might pass some unexpected junk.
 
