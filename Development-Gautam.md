@@ -15,7 +15,12 @@ Note that single-quoted strings are immutable (equivalent of Lisp symbols), whic
 
 ##### URL Regex Patterns and Reverse Constructors Symmetry
 
-Coming Soon.
+Django uses URL patterns to trigger function calls. These patterns are defined as regular expressions with the ability to capture arguments. For example:
+```python
+#/exams/1/discuss
+url(r'^(?P<exam_id>\d+)/discuss/$',views.discuss, name='discuss'),
+```
+Would call `discuss` with an argument of `exam_id=2`.
 
 ##### The Lowdown on Template Loading: project/app/templates/app/dont_do_this.html
 
