@@ -1,6 +1,5 @@
 ## What I'm doing
 
-* Looking at the threadedcomments add-on for django_comments
 * Developing a mockup for a comments page using <a href="www.getbootstrap.com">Bootstrap</a>.
 
 ## Development Notes
