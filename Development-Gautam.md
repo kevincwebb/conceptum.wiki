@@ -5,6 +5,8 @@
 
 ## Development Notes
 
+*Disclaimer: I'm not a Django authority. These tips are based on bugs that I've dealt with, and what I've gleaned from Google and haphazard forays into the Django source. The explanations might be wrong, and I might be recommending wrong practices. If that's the case, I'm sorry. Let me know and I'll do my best to fix them.
+
 Use the python virtualenv wrapper to manage different Django installs that might have have different dependencies. This guy says it <a href=http://www.jeffknupp.com/blog/2013/12/18/starting-a-django-16-project-the-right-way/>way better than me.</a>
 
 ##### Importing Modules, Django-style!
