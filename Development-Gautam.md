@@ -17,39 +17,30 @@ Note that single-quoted strings are immutable (equivalent of Lisp symbols), whic
 
 *the example code assumes we are implementing dispatch functions for an exam app, so we start with /exams/*
 
-Django uses URL patterns to trigger function calls. These patterns are defined as regular expressions with the ability to capture arguments. For the following examples, we will be browsing discussion forums fo For example:
+Django uses URL patterns to trigger function calls. These patterns are defined as regular expressions with the ability to capture arguments. For example:
 ```python
 #/exam/1/discuss
-url(r'^(?P<exam_id>\d+)/discuss/$',views.discuss, name='discuss'),
+url(r'^(?P<exam_id>\d+)/display/$',views.discuss, name='discuss'),
 ```
-Would convert /exam/2/discuss/ into a call to `discuss` with an argument of `exam_id=2`. `discuss` lives in the `exam_app/views.py` module.
+Would convert /exam/2/display/ into a call to `display` with an argument of `exam_id=2`.
 
 Django supports the opposite operation through `reverse()`, which turns a function and arguments into a URL by filling in a regex pattern. For example:
 
 ```python
+...
 exam_num=3
-reverse('discuss', args=exam_num)
+reverse('display', args=exam_num)
 ```
-would construct `/exams/3/discuss`
+would construct `/exams/3/display`.
+
+Let's say we decide to use a 3rd-party commenting app to implement forums for our exams:
 ```python
-#/exam/1/discuss
-url(r'^(?P<exam_id>\d+)/discuss/$',views.discuss, name='discuss'),
+#/exams/1/discuss
+url(r'^(?P<exam_id>\d+)/comments/',include('django_comments.urls'),
 ```
-There's a potential problem lurking here. Let's say we outsource our discussion to a third-party app:
+This is a potential bug! Now `django_comments` **must** pass an argument to fill `exam_id` if it wants to reverse `discuss` otherwise the operation will fail. To solve this, we have to use a different regex for comments:
 ```python
-#.*comments/
-url(r'comments/', include('django_comments.urls')),
+#/exams/1/discuss
+url(r'^d+/comments/',include('django_comments.urls'),
 ```
 
-
-We have to be careful about what regular expressions we specify to catch certain URLs. Examine this code:
-```python
-url(r'^(?P<exam_id>\d+)/prob(?P<p_num>\d+)/discuss/$',views.discuss, name='discuss'),
-```
-Given /exams/2/prob3/discuss `discuss` with arguments `exam_id=2,p_num=3`. **This is a problem!** `discuss` only takes one argument, and the regex gave it two!
-
-This error seems fairly straightforward, but it can get buried when we make URL dispatching modular.
-
-##### The Lowdown on Template Loading: project/app/templates/app/dont_do_this.html
-
-Coming Soon.
