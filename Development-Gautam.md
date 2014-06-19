@@ -22,7 +22,7 @@ Django uses URL patterns to trigger function calls. These patterns are defined a
 #/exam/1/discuss
 url(r'^(?P<exam_id>\d+)/discuss/$',views.discuss, name='discuss'),
 ```
-Would convert /exam/2/discuss/ into a call to `discuss` with an argument of `exam_id=2`.
+Would convert /exam/2/discuss/ into a call to `discuss` with an argument of `exam_id=2`. `discuss` lives in the `exam_app/views.py` module.
 
 Django supports the opposite operation through `reverse()`, which turns a function and arguments into a URL by filling in a regex pattern. For example:
 
@@ -31,12 +31,22 @@ exam_num=3
 reverse('discuss', args=exam_num)
 ```
 would construct `/exams/3/discuss`
-
-There's a potential problem lurking here. We have to be careful about what regular expressions we specify to catch certain URLs. Examine this code:
 ```python
-url(r'^(?P<exam_id>\d+)/prob(?P<problem_num>\d+)/discuss/$',views.discuss, name='discuss'),
+#/exam/1/discuss
+url(r'^(?P<exam_id>\d+)/discuss/$',views.discuss, name='discuss'),
 ```
-Given /exams/2/prob3/discuss `discuss` with arguments `exam_id=2,problem_num=3`. **This is a problem!** `discuss` only takes one argument, and the regex gave it two!
+There's a potential problem lurking here. Let's say we outsource our discussion to a third-party app:
+```python
+#.*comments/
+url(r'comments/', include('django_comments.urls')),
+```
+
+
+We have to be careful about what regular expressions we specify to catch certain URLs. Examine this code:
+```python
+url(r'^(?P<exam_id>\d+)/prob(?P<p_num>\d+)/discuss/$',views.discuss, name='discuss'),
+```
+Given /exams/2/prob3/discuss `discuss` with arguments `exam_id=2,p_num=3`. **This is a problem!** `discuss` only takes one argument, and the regex gave it two!
 
 This error seems fairly straightforward, but it can get buried when we make URL dispatching modular.
 
