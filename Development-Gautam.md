@@ -35,6 +35,7 @@ would construct `/exams/3/discuss`
 There's a potential problem lurking here. We have to be careful about what regular expressions we specify to catch certain URLs. Examine this code:
 ```python
 url(r'^(?P<exam_id>\d+)/prob(?P<problem_num>\d+)/discuss/$',views.discuss, name='discuss'),
+```
 Given /exams/2/prob3/discuss `discuss` with arguments `exam_id=2,problem_num=3`. **This is a problem!** `discuss` only takes one argument, and the regex gave it two!
 
 This error seems fairly straightforward, but it can get buried when we make URL dispatching modular.
