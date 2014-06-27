@@ -1,6 +1,6 @@
 ## What I'm doing
 
-* Developing a mockup for a comments page using <a href="www.getbootstrap.com">Bootstrap</a>.
+* Designing Stage 1 for creating a CI (determining concept-topic-question hierarchy).
 
 ## Development Notes
 
