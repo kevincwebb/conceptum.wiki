@@ -41,7 +41,7 @@ Cleaned data goes into the list cleaned_data[].  Now you can use that data:
 The above code might be in a save or signup method in your form.  Or it might be elsewhere, e.g. allauth has a file called adapter with a save_user() method which takes a form as one of its arguments.
 
 #### Links referenced above
-http://effectivedjango.com/tutorial/forms.html 
+http://effectivedjango.com/tutorial/forms.html/
 https://docs.djangoproject.com/en/dev/topics/forms/
 https://docs.djangoproject.com/en/1.6/ref/forms/fields/
 https://docs.djangoproject.com/en/1.6/ref/forms/widgets/
