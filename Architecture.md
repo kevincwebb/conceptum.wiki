@@ -40,6 +40,10 @@ We need to model and manipulate exams that consist of one or more questions.  Th
 
 Provides the necessary tools for CI contributors to indicate important topics, concepts, and questions.  Should allow them to vote/discuss their selections and ultimately classify them into modules.
 
+Stage 1 aims to build a tree-like data structure that represents topic/concept/question hierarchy via an iterative, democratic voting and filtering process for each node. Each contributor starts by proposing their initial ideas. The ideas are consolidated into a large list and pruned by an administrator. Each contributor is then asked to rank the list, and an optimal choice is determined. This process continues recursively until a "master tree" is built.
+
+Contributors vote on whether or not they approve of the whole tree structure. Anyone can propose changes to the tree that can be voted on. If a change is voted through successfully, the master tree updates and everyone is given an option to change their votes. This continues iteratively until the tree has enough satisfactory votes.
+
 #### Interviews identifying expert vs. novice thinking (stages 2-3)
 
 Allows contributors/interviewers to record their data/metadata and uses direct contact to survey students to collect survey responses regarding their understanding / interpretation of concepts.
