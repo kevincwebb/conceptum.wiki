@@ -1,6 +1,6 @@
 ## What I'm doing
 
-* Designing Stage 1 for creating a CI (determining concept-topic-question hierarchy).
+* Starting to code Stage 1.
 
 ## Development Notes
 
