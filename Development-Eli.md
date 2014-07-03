@@ -2,11 +2,11 @@ Thursday, July 3
 
 ## Auth Workflow:
 
-1: User Registers
-2: User gets email confirmation email
-3: User verifies email and account is marked as is_verified
-4: Staff Approves User as Type of user at /accounts/pending/ and account is marked as is_active. (Cannot happen until user verifies email address) 
-5: User receives email saying that they can now login
+1. 1: User Registers
+1. 2: User gets email confirmation email
+1. 3: User verifies email and account is marked as is_verified
+1. 4: Staff Approves User as Type of user at /accounts/pending/ and account is marked as is_active. (Cannot happen until user verifies email address) 
+1. 5: User receives email saying that they can now login
 
 
 ## Groups : 
