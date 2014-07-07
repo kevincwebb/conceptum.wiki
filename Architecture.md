@@ -44,6 +44,8 @@ Stage 1 aims to build a tree-like data structure that represents topic/concept/q
 
 Contributors vote on whether or not they approve of the whole tree structure. Anyone can propose changes to the tree that can be voted on. If a change is voted through successfully, the master tree updates and everyone is given an option to change their votes. This continues iteratively until the tree has enough satisfactory votes.
 
+More information can be found [https://github.com/kevincwebb/conceptum/wiki/Detailed-Overview-of-Stage-1][here].
+
 #### Interviews identifying expert vs. novice thinking (stages 2-3)
 
 Allows contributors/interviewers to record their data/metadata and uses direct contact to survey students to collect survey responses regarding their understanding / interpretation of concepts.
