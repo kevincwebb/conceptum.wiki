@@ -1,3 +1,24 @@
+## There are new fields in the profiles model
+_a guide to added apps to South after they are already in the database_
+#### important: do this before you pull
+If you already pulled, and try to do anything involving the "profiles" app (like in the admin page), you will get an error:  
+**OperationalError: no such column: profiles_contributorprofile.institution**
+
+(Don't worry, there is a fix for this.)
+
+#### We need to add the "profiles" app to South:
+1. ( if you already pulled, open profiles/models.py and comment out line 17 `institution = ...` )
+1. $ python manage.py schemamigration profiles --initial
+1. $ python manage.py migrate profiles --fake
+1. pull (or uncomment line 17)
+1. $ python manage.py schemamigration profiles --auto
+1. $ python manage.py migrate profiles
+
+_references_  
+The accepted answer here: http://stackoverflow.com/questions/9373871/django-migrate-table-forum-user-already-exists  
+also you can see: http://south.readthedocs.org/en/latest/tutorial/part1.html#the-first-migration
+
+
 ## Testing
 ### some good resources:  
 * 2-scoops chapter 20 p.245  
