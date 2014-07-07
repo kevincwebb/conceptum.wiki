@@ -40,4 +40,16 @@ Once everyone has entered their initial thoughts, the admin receives the entire 
 
 ##### Ranking
 
-Once the admin has determined the final 
+Once the admin has determined the final set, all contributors will have to rank it. We plan to make ranking modular. An admin can choose different ranking processes. For instance, we could have:
+
++ Pick *n* items
++ Rank items on a numeric scale
++ Rank items by multiple qualities (i.e. difficulty and importance)
+
+We could add in new ranking systems as seen fit. Another possibility (though this one is a future goal) would be to implement an interface so that an admin could create their own desired ranking system.
+
+##### Optimal Choices
+
+Once each contributor has ranked the final set by whatever ranking criteria is specified by the admin, an algorithm would compute the optimal selection. The algorithm would be packaged with the ranking scheme; it might be as simple as an additive tally, or something more involved.
+
+Optimal choices are pushed to the master tree as new nodes, which prompts contributors to update their approval rating. At this point, these new nodes become editable, and can only be changed by proposing tree-wide edits.
