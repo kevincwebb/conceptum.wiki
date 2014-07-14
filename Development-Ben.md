@@ -1,3 +1,7 @@
+#### Contents
+[Testing](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#testing)  
+[Forms](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#forms)  
+
 ## There are new fields in the profiles model
 _a guide to added apps to South after they are already in the database_
 #### important: do this before you pull
