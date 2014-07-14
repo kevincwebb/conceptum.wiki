@@ -1,8 +1,3 @@
-#### Contents
-[[South miscellaneous|There are new fields in the profiles model]]  
-[[Testing|Testing]]  
-[[Forms|Forms]]   
-
 ## There are new fields in the profiles model
 _a guide to added apps to South after they are already in the database_
 #### important: do this before you pull
