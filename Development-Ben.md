@@ -158,3 +158,4 @@ in EditProfileForm:
 
 ## Using initial values in forms
 http://stackoverflow.com/questions/1993014/passing-kwargs-to-django-form
+http://stackoverflow.com/a/14656536
