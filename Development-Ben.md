@@ -155,3 +155,6 @@ in EditProfileForm:
                 user.name = user_name
                 messages.add_message(request, messages.INFO, 'Name successfully updated.')
                 user.save()
+
+## Using initial values in forms
+http://stackoverflow.com/questions/1993014/passing-kwargs-to-django-form
