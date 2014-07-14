@@ -1,3 +1,8 @@
+#### Contents
+[[South miscellaneous|There are new fields in the profiles model]]  
+[[Testing|Testing]]  
+[[Forms|Forms]]   
+
 ## There are new fields in the profiles model
 _a guide to added apps to South after they are already in the database_
 #### important: do this before you pull
@@ -19,7 +24,7 @@ The accepted answer here: http://stackoverflow.com/questions/9373871/django-migr
 also you can see: http://south.readthedocs.org/en/latest/tutorial/part1.html#the-first-migration
 
 
-## Testing
+# Testing
 ### some good resources:  
 * 2-scoops chapter 20 p.245  
 * polls tutorial: https://docs.djangoproject.com/en/1.6/intro/tutorial05/  
@@ -50,7 +55,7 @@ USEFUL FUNCTION: [login](https://docs.djangoproject.com/en/1.6/topics/testing/to
 for pages that require authenticated users, a good test structure is to first try to access the page, and make sure it redirects or fails, then login and make sure the page does what it is supposed to do
 
 
-## Forms
+# Forms
 Here are some things I've learned about forms.  Hopefully this information is helpful, or at least not misleading.  If nothing else, the links are very good references.
 
 ### first:
@@ -92,6 +97,8 @@ Cleaned data goes into the list cleaned_data[].  Now you can use that data:
 
 The above code might be in a save or signup method in your form.  Or it might be elsewhere, e.g. allauth has a file called adapter with a save_user() method which takes a form as one of its arguments.
 
+
+
 #### Links referenced above
 http://effectivedjango.com/tutorial/forms.html/
 
@@ -102,3 +109,16 @@ https://docs.djangoproject.com/en/1.6/ref/forms/fields/
 https://docs.djangoproject.com/en/1.6/ref/forms/widgets/
 
 https://docs.djangoproject.com/en/1.6/ref/forms/validation/
+
+### Model Forms
+
+https://docs.djangoproject.com/en/1.6/topics/forms/modelforms/#selecting-the-fields-to-use
+
+The link explains everything you need to know. You could do something like this:
+
+    from django.forms import ModelForm
+
+    class NodeCreationForm(ModelForm):
+        class Meta:
+            model = ConceptNode
+            fields = ['text']
