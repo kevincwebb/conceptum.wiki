@@ -58,12 +58,12 @@ for pages that require authenticated users, a good test structure is to first tr
 # Forms
 Here are some things I've learned about forms.  Hopefully this information is helpful, or at least not misleading.  If nothing else, the links are very good references.
 
-### first:
+### first...
 [a good short tutorial on forms](http://effectivedjango.com/tutorial/forms.html)
 
 [django documentation on forms](https://docs.djangoproject.com/en/dev/topics/forms/) (more detailed than the effectivedjango tutorial)
 
-### writing your own form:
+## writing your own form
 
 Custom forms should subclass from a class in django.forms (usually forms.Form, I think)
 
@@ -110,7 +110,7 @@ https://docs.djangoproject.com/en/1.6/ref/forms/widgets/
 
 https://docs.djangoproject.com/en/1.6/ref/forms/validation/
 
-### Model Forms
+## Model Forms
 
 https://docs.djangoproject.com/en/1.6/topics/forms/modelforms/#selecting-the-fields-to-use
 
@@ -122,3 +122,36 @@ The link explains everything you need to know. You could do something like this:
         class Meta:
             model = ConceptNode
             fields = ['text']
+
+## FormView
+
+If you use class-based views, all you need to do is this
+
+    from django.views.generic import FormView
+
+    class EditProfileView(FormView):
+        template_name = 'profiles/edit.html'
+        form_class = EditProfileForm
+        success_url = reverse_lazy('profile')
+
+[(why reverse lazy?)](https://docs.djangoproject.com/en/1.5/ref/urlresolvers/#reverse-lazy)
+
+#### form_valid(self,form)
+The form_valid method is called if the form is valid. I used it to pass the request into the
+form so that I could access request.user in a save() method that I wrote.
+
+in EditProfileView:
+
+        def form_valid(self, form):
+            form.save(self.request)
+            return HttpResponseRedirect(self.get_success_url())
+
+in EditProfileForm:
+
+        def save(self, request):
+            user = User.objects.get(pk=request.user.id)
+            user_name = self.cleaned_data.get('name')
+            if user_name:
+                user.name = user_name
+                messages.add_message(request, messages.INFO, 'Name successfully updated.')
+                user.save()
