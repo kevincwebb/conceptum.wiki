@@ -29,8 +29,8 @@ Contributor has a one-to-one field with the User model.  If you have profile `p`
 allauth uses its own EmailAddress model that is associated with the User model by foreignkey.  Don't confuse this with the `email` field in the user model.  If you are not dealing with auth-related functionality, you probably don't need to know that EmailAddresses exist
 
 
-## Hierarchy of User Rank
-This has been my understanding of the ranks for sometime now.  I call them "ranks" to just to distinguish from "permissions" which are a specific type of django object. 
+## Hierarchy of User Privileges
+This has been my understanding of the privileges for sometime now.  I call them "privileges" to just to distinguish from "permissions" which are a specific type of django object. 
 
 * All Superusers are Staff; all non-Staff should not be Superusers.
 * All Staff are Contributors; all non-Contributors are not Staff.
@@ -57,7 +57,8 @@ After a new users has verified their account, they are added to a list of pendin
 
 ### Base User
 `user.is_authenticated = True`
-Logged in users.  Everyone using conceptum is a Base User.  There is no explicit "Bass User" model, field, permission, or group because this is every authenticated user of the site.
+
+Everyone using Conceptum (who is logged in) is a Base User.  There is no explicit "Bass User" model, field, permission, or group because this is every authenticated user of the site.  Checking if someone is a Base User is checking if they are logged in.
 
 Base User Privileges include
 * View their profile
@@ -72,44 +73,113 @@ _note: this has not been implemented yet_
 
 This is every user who is contributing to the CI.  So far, this is probably most users we have been dealing with.
 
-Contributor Privileges include
+Contributor privileges include
 * Everything a Bass User can do
-* 
+* All development related activity
 
 The reason this field is in the ContributorProfile model and not the User model is that we are not defining our own User model, but using the model from authtools (see above).  We could extend this and make our own, but it is easy to get to this field.  As long as you have access to a user object that has a related profile (as all users should), you can access `user.profile` and thus get `user.profile.is_contrib`
 
+When a profile is created, `profile.is_contrib` defaults to `profile.user.is_staff`.  Almost all users will be created via the signup process, so it will default to `False`.  During user approval, users approved as Contributors will have this field set to `True`
 
 
-You'll want to add a mixin (CBV) or decorator (FBV) to your view.
-
-How to do this check with function-based views. (I haven't actually tried this because I am using class based views, but see [user_pass_test](https://docs.djangoproject.com/en/1.5/topics/auth/default/#django.contrib.auth.decorators.user_passes_test) on the django website)
-
-    from django.contrib.auth.decorators import user_passes_test
-
-    def can_contrib(user):
-        return user.profile.is_contrib
-
-    @user_passes_test(can_contrib)
-    def my_view(request):
-        ...
-
-
-
-#### Staff
+### Staff
 `user.is_staff = True`
-For most purposes, staff is the highest rank on our site.  All staff members are contributors.  When a profile is created, `profile.is_contrib` defaults to `profile.user.is_staff`.  There should never be a user with `is_staff=True` and `profile.is_contrib=False`.
 
-examples of staff privileges:
+For most purposes, Staff is the highest privileges on our site.  All Staff users are Contributors.  There should never be a user with `is_staff=True` and `profile.is_contrib=False`.
+
+examples of Staff privileges:
 * approve/reject pending users (custom_auth app).
 * edit any interviews (interviews app). Most users can only edit interviews that they themselves uploaded
 * can view the admin page
 
-#### Superuser
+There is currently no way to modify `is_staff` except by using the admin page.  A Superuser would have to do this.  I think this is okay design, because there will be very few staff users.  We could change create functionality to modify this field within the conceptum site, though.
+
+### Superuser
 `user.is_superuser = True`
-Superusers have all permissions.  They can use all features of the admin site.
+
+All Superusers members are Staff.  There should never be a user with `is_superuser=True` and `is_staff=False`.
+
+Superusers have all permissions.  They can use all features of the admin site, including adding, changing, and deleting models.  I think of Superusers as having greater scope than the site itself.  Within the code for the site, there shouldn't be anything that a Superuser can do that a Staff or someone with a specific permission can't do.
+
+## How to check user privileges
+
+You'll need to add a mixin (CBV) or decorator (FBV) to any view that should be restricted to contributors.  Here's how to do this...
+
+### Login-required
+#### with CBV
+http://django-braces.readthedocs.org/en/v1.4.0/access.html#loginrequiredmixin
+
+    from django.views.generic import TemplateView
+
+    from braces.views import LoginRequiredMixin
 
 
-## There are new fields in the profiles model
+    class SomeSecretView(LoginRequiredMixin, TemplateView):
+        ...
+
+#### with FBV 
+https://docs.djangoproject.com/en/1.6/topics/auth/default/#the-login-required-decorator
+
+    from django.contrib.auth.decorators import login_required
+
+    @login_required
+    def my_view(request):
+        ...
+
+### Contrib Required
+#### with CBV
+
+    from django.views import TemplateView
+
+    from braces.views import UserPassesTestMixin
+
+
+    class SomeUserPassView(UserPassesTestMixin, TemplateView):
+        def test_func(self, user):
+            return user.profile.is_contrib
+
+I will probably write a ContribRequiredMixin in customauth.mixins
+
+#### with FBV
+(I haven't actually tried this because I am using class based views)  
+https://docs.djangoproject.com/en/1.5/topics/auth/default/#django.contrib.auth.decorators.user_passes_test
+
+    from django.contrib.auth.decorators import user_passes_test
+
+    def is_contrib(user):
+        return user.profile.is_contrib
+
+    @user_passes_test(is_contrib)
+    def my_view(request):
+        ...
+
+it would probably good for someone do make a decorator in the custom_auth app.  I don't know how to make decorators, but it would probably be only a couple lines and then anyone could just import `custom_auth.decorators.user_is_contrib` instead of defining the `is_contrib(user)` function in every file that needs it.
+
+### Staff Required
+#### with CBV
+http://django-braces.readthedocs.org/en/v1.4.0/access.html#staffuserrequiredmixin
+
+    from django.views import TemplateView
+
+    from braces import views
+
+
+    class SomeStaffuserView(views.LoginRequiredMixin,
+                            views.StaffuserRequiredMixin,
+                            TemplateView):
+
+#### with FBV
+similar to Contrib Required above.  Again, a custom decorator wouldn't be a bad idea.
+
+## Where do groups/permissions fit into this?
+https://docs.djangoproject.com/en/1.6/topics/auth/default/#permissions-and-authorization
+
+If you need to be assigning custom privileges to certain subsets of users, and these privileges don't have boundaries that are as clear as our core user hierarchy, I think this is the time to use groups. From what I have read, though, it looks like permissions are designed to deal with modifying model objects and/or using the admin sight.  It looks like all of the permissions are of the form `<appname>.change_<model>` (or add, or delete).  So I am cautious that trying to use groups would be a little hack-y.  I haven't ever tried though, so if it works, great.  See Eli's page for a little more on groups and how to create "fixtures".
+
+If the permission you need is the same as `is_staff` or `is_contrib` though, don't create a group.  This would be redundant, and runs the risk that a user might be in a "staff" group but have `is_staff=False` because two different apps have different ways of determining a user's privileges.
+
+
+# There are new fields in the profiles model
 _a guide to added apps to South after they are already in the database_
 #### important: do this before you pull
 If you already pulled, and try to do anything involving the "profiles" app (like in the admin page), you will get an error:  
