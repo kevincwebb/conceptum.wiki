@@ -177,6 +177,32 @@ http://django-braces.readthedocs.org/en/v1.4.0/access.html#staffuserrequiredmixi
 #### with FBV
 similar to Contrib Required above.  Again, a custom decorator wouldn't be a bad idea.
 
+### Some other ways to check
+...though using the views above is probably better.
+#### CBV
+you can apply function decorators to the dispatch method. You have to wrap them in the mothod_decorator decorator.  You can also do a check within the dispatch method.
+
+    from django.views import TemplateView
+    from django.contrib.auth.decorators import login_required
+    from django.utils.decorators import method_decorator
+    from django.core.exceptions import PermissionDenied
+
+    class SomeRestrictedView(TemplateView):
+        @method_decorator(login_required)
+        def dispatch(self, *args, **kwargs):
+            if not self.request.user.is_staff:
+                raise PermissionDenied
+            return super(SomeRestrictedView, self).dispatch(*args, **kwargs)
+
+#### FBV
+
+    from django.core.exceptions import PermissionDenied
+
+    def MyView(request):
+        if not request.user.is_staff:
+            raise PermissionDenied
+        ...
+
 ## Where do groups/permissions fit into this?
 https://docs.djangoproject.com/en/1.6/topics/auth/default/#permissions-and-authorization
 
