@@ -5,7 +5,6 @@
 [Forms](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#forms)  
 
 # User Privileges
-_this section is currently being edited_
 It is important that we are all in agreement about how we limit user access to the site.  We don't want a group and boolean field that check exactly the same thing. 
 
 Jump to:  
@@ -184,6 +183,11 @@ https://docs.djangoproject.com/en/1.6/topics/auth/default/#permissions-and-autho
 If you need to be assigning custom privileges to certain subsets of users, and these privileges don't have boundaries that are as clear as our core user hierarchy, I think this is the time to use groups. From what I have read, though, it looks like permissions are designed to deal with modifying model objects and/or using the admin sight.  It looks like all of the permissions are of the form `<appname>.change_<model>` (or add, or delete).  So I am cautious that trying to use groups would be a little hack-y.  I haven't ever tried though, so if it works, great.  See Eli's page for a little more on groups and how to create "fixtures".
 
 If the permission you need is the same as `is_staff` or `is_contrib` though, don't create a group.  This would be redundant, and runs the risk that a user might be in a "staff" group but have `is_staff=False` because two different apps have different ways of determining a user's privileges.
+
+
+
+
+
 
 
 # There are new fields in the profiles model
