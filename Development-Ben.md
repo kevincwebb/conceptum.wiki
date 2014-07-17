@@ -8,7 +8,7 @@
 _this section is currently being edited_
 It is important that we are all in agreement about how we limit user access to the site.  We don't want a group and boolean field that check exactly the same thing. 
 
-Jump to:
+Jump to:  
 [User-related Models](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#user-related-models)  
 [Hierarchy](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#hierarchy-of-user-privileges)  
 [Checking Privileges in Views](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#how-to-check-user-privileges)  
