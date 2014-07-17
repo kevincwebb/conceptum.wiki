@@ -3,6 +3,112 @@
 [Testing](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#testing)  
 [Forms](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#forms)  
 
+# Permissions
+_this section is currently being edited_
+It is important that we are all in agreement about how we limit user access to the site.  We don't want a group and boolean field that check exactly the same thing. 
+
+## User-related Models
+Just so we're on the same page about what the models do
+### authtools.models.User
+the 3rd party app 'authtools' provides our user model.  if you need to import the user model, do this at the top of your file
+
+    from django.contrib.auth import get_user_model
+    
+    User = get_user_model()
+
+this provides the email and name fields, and it extends django.auth.AbstractBaseUser which include fields for password, is_active, is_staff, is_superuser, and probably more.
+
+### profiles.ContributorProfile
+this is really poorly named.  I thought we would also have a BaseProfile, but we didn't need it.  Unfortunately the name was already in many places so I never changed it.  I don't know much about writing scripts but that may be a good idea.  For know just know that ContributorProfile represents any user's profile
+
+this provides fields for institution, homepage, and text_info. *(and, soon, is_contrib.)*  There are also fields interest_in_devel and interest_in_deploy which used in the user approval process.
+
+Contributor has a one-to-one field with the User model.  If you have profile `p`, `p.user` is the associated user object.  The relationship also works backwards: if you have a user `u`, `u.profile` is the associated profile object.
+
+### allauth.account.models.EmailAddress
+allauth uses its own EmailAddress model that is associated with the User model by foreignkey.  Don't confuse this with the `email` field in the user model.  If you are not dealing with auth-related functionality, you probably don't need to know that EmailAddresses exist
+
+
+## Hierarchy of User Rank
+This has been my understanding of the ranks for sometime now.  I call them "ranks" to just to distinguish from "permissions" which are a specific type of django object. 
+
+* All Superusers are Staff; all non-Staff should not be Superusers.
+* All Staff are Contributors; all non-Contributors are not Staff.
+* All Contributors are Base Users; all non-Base users are not contributors.
+
+
+Warning: It is possible to set `profile.is_contrib=False` and `user.is_staff=True` (or `is_staff=False` and `is_superuser=True`).  Don't do this.  By default relationships will be nested.  If you need to strip someone of their Contributor privilege, make sure to check Staff privilege and take it away as well.
+
+### User
+Everyone who visits the site is a user.  If you are not dealing with user authentication, don't worry about Unverified or Inactive users
+
+#### Anonymous User
+`user.is_authenticated = False`  
+A user who is not authenticated (not logged in).  Anonymous users have almost no access to the site, except for pages like "home" and "about conceptum". Trying to access the rest of the site should redirect to login.
+
+#### Unverified User
+`emailaddress.verified = False`  
+(this implies _`user.is_active = False`_)  
+When a user first creates an account, they receive an email with a link to verify their account.  Until they do so, the account is unverified.  This field is in `allauth.models.EmailAddress.`  
+
+#### Inactive User
+`user.is_active = False`  
+After a new users has verified their account, they are added to a list of pending users.  When user is approved, `user.is_active = True`, and the user can log in and is a Base User
+
+### Base User
+`user.is_authenticated = True`
+Logged in users.  Everyone using conceptum is a Base User.  There is no explicit "Bass User" model, field, permission, or group because this is every authenticated user of the site.
+
+Base User Privileges include
+* View their profile
+* View the finished CI
+* Deploy the CI to their classes
+
+While the CI is being developed, there is not much that Bass Users can do.  They don't get to know much about the development process.
+
+### Contributor
+_note: this has not been implemented yet_  
+`user.profile.is_contrib = True`  
+
+This is every user who is contributing to the CI.  So far, this is probably most users we have been dealing with.
+
+Contributor Privileges include
+* Everything a Bass User can do
+* 
+
+The reason this field is in the ContributorProfile model and not the User model is that we are not defining our own User model, but using the model from authtools (see above).  We could extend this and make our own, but it is easy to get to this field.  As long as you have access to a user object that has a related profile (as all users should), you can access `user.profile` and thus get `user.profile.is_contrib`
+
+
+
+You'll want to add a mixin (CBV) or decorator (FBV) to your view.
+
+How to do this check with function-based views. (I haven't actually tried this because I am using class based views, but see [user_pass_test](https://docs.djangoproject.com/en/1.5/topics/auth/default/#django.contrib.auth.decorators.user_passes_test) on the django website)
+
+    from django.contrib.auth.decorators import user_passes_test
+
+    def can_contrib(user):
+        return user.profile.is_contrib
+
+    @user_passes_test(can_contrib)
+    def my_view(request):
+        ...
+
+
+
+#### Staff
+`user.is_staff = True`
+For most purposes, staff is the highest rank on our site.  All staff members are contributors.  When a profile is created, `profile.is_contrib` defaults to `profile.user.is_staff`.  There should never be a user with `is_staff=True` and `profile.is_contrib=False`.
+
+examples of staff privileges:
+* approve/reject pending users (custom_auth app).
+* edit any interviews (interviews app). Most users can only edit interviews that they themselves uploaded
+* can view the admin page
+
+#### Superuser
+`user.is_superuser = True`
+Superusers have all permissions.  They can use all features of the admin site.
+
+
 ## There are new fields in the profiles model
 _a guide to added apps to South after they are already in the database_
 #### important: do this before you pull
