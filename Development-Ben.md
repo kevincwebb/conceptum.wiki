@@ -46,22 +46,22 @@ This has been my understanding of the privileges for sometime now.  I call them 
 Warning: It is possible to set `profile.is_contrib=False` and `user.is_staff=True` (or `is_staff=False` and `is_superuser=True`).  Don't do this.  By default relationships will be nested.  If you need to strip someone of their Contributor privilege, make sure to check Staff privilege and take it away as well.
 
 ### User
-Everyone who visits the site is a user.  If you are not dealing with user authentication, don't worry about Unverified or Inactive users
+Everyone who visits the site is treated as a user.  If you are not dealing with user authentication, don't worry about Unverified or Inactive users.
 
-#### Anonymous User
+##### Anonymous User
 `user.is_authenticated = False`  
 A user who is not authenticated (not logged in).  Anonymous users have almost no access to the site, except for pages like "home" and "about conceptum". Trying to access the rest of the site should redirect to login.
 
-#### Unverified User
+##### Unverified User
 `emailaddress.verified = False`  
 (this implies _`user.is_active = False`_)  
 When a user first creates an account, they receive an email with a link to verify their account.  Until they do so, the account is unverified.  This field is in `allauth.models.EmailAddress.`  
 
-#### Inactive User
+##### Inactive User
 `user.is_active = False`  
 After a new users has verified their account, they are added to a list of pending users.  When user is approved, `user.is_active = True`, and the user can log in and is a Base User
 
-### Base User
+### "Base User"
 `user.is_authenticated = True`
 
 Everyone using Conceptum (who is logged in) is a Base User.  There is no explicit "Bass User" model, field, permission, or group because this is every authenticated user of the site.  Checking if someone is a Base User is checking if they are logged in.
