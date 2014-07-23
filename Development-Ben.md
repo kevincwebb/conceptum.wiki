@@ -411,7 +411,7 @@ http://stackoverflow.com/questions/1993014/passing-kwargs-to-django-form
 http://stackoverflow.com/a/14656536
 
 # Running multiple CI's on one site
-I know we aren't doing this, but before we decided that I had spent some time looking around for ways to do it.  Here are some links I found, saving them here in case someone ever wants to try to do this.
+I once spent some time looking around for ways to do this, before I knew that we are not trying to do this yet.  Here are some links I found, saving them here in case someone ever wants to try to do this.  Ordered by usefulness, more or less.
 
 https://docs.djangoproject.com/en/1.6/ref/contrib/sites/  
 http://www.two-legs.com/2011/08/creating-a-dynamic-multisite-using-django/  
