@@ -407,3 +407,13 @@ in EditProfileForm:
 ## Using initial values in forms
 http://stackoverflow.com/questions/1993014/passing-kwargs-to-django-form
 http://stackoverflow.com/a/14656536
+
+# Running multiple CI's on one site
+I know we aren't doing this, but before we decided that I had spent some time looking around for ways to do it.  Here are some links I found, saving them here in case someone ever wants to try to do this.
+
+https://docs.djangoproject.com/en/1.6/ref/contrib/sites/  
+http://www.two-legs.com/2011/08/creating-a-dynamic-multisite-using-django/  
+https://github.com/ecometrica/django-multisite  
+http://michal.karzynski.pl/blog/2010/10/19/run-multiple-websites-one-django-project/  
+http://blog.hackedexistence.com/the-power-of-django-9-websites-1-database  
+https://readthedocs.org/projects/django-partitions/  
