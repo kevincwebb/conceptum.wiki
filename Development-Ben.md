@@ -261,26 +261,68 @@ If the permission you need is the same as `is_staff` or `is_contrib` though, don
 
 
 
-# There are new fields in the profiles model
-_a guide to added apps to South after they are already in the database_
-#### important: do this before you pull
-If you already pulled, and try to do anything involving the "profiles" app (like in the admin page), you will get an error:  
-**OperationalError: no such column: profiles_contributorprofile.institution**
+# Using South migrations
 
-(Don't worry, there is a fix for this.)
+### The right way
+I think...
+#### Creating or pulling a new model (the first migration)
+1. When you make a new model, add it to south before doing syncdb.
 
-#### We need to add the "profiles" app to South:
-1. ( if you already pulled, open profiles/models.py and comment out line 17 `institution = ...` )
-1. $ python manage.py schemamigration profiles --initial
-1. $ python manage.py migrate profiles --fake
-1. pull (or uncomment line 17)
-1. $ python manage.py schemamigration profiles --auto
-1. $ python manage.py migrate profiles
+        $ python manage.py schemamigration appname --initial
+
+    This migration will be called 0001_initial.py.  It will be pushed to the repository and no one else will have to create it. I think we ran into problems because I incorrectly told everyone to do this step, so we had multiple initial migrations.  If you are pulling someone else's model, don't do step 1--start with step 2.
+
+1. After you create or pull the new model and its migration, migrate it
+
+        $ python manage.py migrate appname
+
+    if you ran syncdb before migrating for the first time, you have to use --fake
+
+        $ python manage.py migrate appname --fake
+
+1. Now you are allowed to syncdb. I am not positive that you need to, but it can't hurt right?
+
+        $ python manage.py syncdb
+
+#### Updating a model
+1. If you add a new field to a model, you need to create a migration.
+
+        $ python manage.py schemamigration newapp --auto
+
+    Again, only one person should do this and everyone will just pull the same migration
+
+1. Now migrate
+
+        $ python manage.py migrate appname
+
+### Changing a model that is already in the database but not in South
+
+You will get an error!
+
+  **OperationalError: no such column: appname_model.newfield**
+
+#### You need to add your app to South:
+1. don't change the fields yet, or comment them out
+
+        $ python manage.py schemamigration appname --initial
+        $ python manage.py migrate profiles --fake
+
+1. change/uncomment the fields
+
+        $ python manage.py schemamigration profiles --auto
+        $ python manage.py migrate profiles
+
+1. Push your code, then everyone else only needs to run
+
+        $ python manage.py migrate profiles
 
 _references_  
 The accepted answer here: http://stackoverflow.com/questions/9373871/django-migrate-table-forum-user-already-exists  
 also you can see: http://south.readthedocs.org/en/latest/tutorial/part1.html#the-first-migration
 
+### If migrations are bad... (e.g. profiles)
+coming soon
+http://stackoverflow.com/questions/12822584/how-to-reset-south-migrations-to-capture-the-current-state-of-my-django-models/12823039#12823039
 
 # Testing
 ### some good resources:  
