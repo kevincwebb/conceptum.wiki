@@ -258,13 +258,10 @@ If the permission you need is the same as `is_staff` or `is_contrib` though, don
 
 
 
-
-
-
 # Using South migrations
+I _think_ this is right. But I'm certainly not certain. It will take some playing with
 
 ### The right way
-I think...
 #### Creating or pulling a new model (the first migration)
 1. When you make a new model, add it to south before doing syncdb.
 
@@ -305,24 +302,42 @@ You will get an error!
 1. don't change the fields yet, or comment them out
 
         $ python manage.py schemamigration appname --initial
-        $ python manage.py migrate profiles --fake
+        $ python manage.py migrate appname --fake
 
 1. change/uncomment the fields
 
-        $ python manage.py schemamigration profiles --auto
-        $ python manage.py migrate profiles
+        $ python manage.py schemamigration appname --auto
+        $ python manage.py migrate appname
 
 1. Push your code, then everyone else only needs to run
 
-        $ python manage.py migrate profiles
+        $ python manage.py migrate appname
 
 _references_  
 The accepted answer here: http://stackoverflow.com/questions/9373871/django-migrate-table-forum-user-already-exists  
 also you can see: http://south.readthedocs.org/en/latest/tutorial/part1.html#the-first-migration
 
 ### If migrations are bad... (e.g. profiles)
-coming soon
-http://stackoverflow.com/questions/12822584/how-to-reset-south-migrations-to-capture-the-current-state-of-my-django-models/12823039#12823039
+
+This is pretty much identical to the stackoverflow 1 reference.  This will delete all of our old migrations and set us up with a fresh 0001_initial.py file that makes our database look like it does now.
+
+One person does this
+
+    rm -r appname/migrations
+    python manage.py schemamigration appname --initial
+    python manage.py migrate <app-name> 0001 --fake  --delete-ghost-migrations
+
+Push changes to repository, then everyone else runs
+
+    python manage.py migrate <app-name> 0001 --fake --delete-ghost-migrations
+
+Make sure you don't add anything new between the time you last migrated everywhere else and you reset things or the new 0001 migration won't match up with the schema!
+
+Note: Two-scoops recommends adding a note to the README file that says in which commit we deleted the migrations.
+
+_references_
+[stackoverflow 1](http://stackoverflow.com/questions/12822584/how-to-reset-south-migrations-to-capture-the-current-state-of-my-django-models/12823039#12823039)  
+[stackoverflow 2](http://stackoverflow.com/questions/4625712/whats-the-recommended-approach-to-resetting-migration-history-using-django-sout) (check out the answer by hobs)
 
 # Testing
 ### some good resources:  
