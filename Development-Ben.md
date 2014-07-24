@@ -277,9 +277,9 @@ I _think_ this is right. But I'm certainly not certain. It will take some playin
 
         $ python manage.py migrate appname --fake
 
-1. Now you are allowed to syncdb. I am not positive that you need to, but it can't hurt right?
+1. Now you are allowed to syncdb. But you don't have to, because syncdb doesn't sync apps that use migrations.
 
-        $ python manage.py syncdb
+Basically, anytime you pull you should run migrate, then syncdb.  No app is managed by both, but if someone has just added a new app to south it's best to migrate first.  Otherwise that app will be syncdb'd and then you'll have to use migrate --fake for that app.
 
 #### Updating a model
 1. If you add a new field to a model, you need to create a migration.
