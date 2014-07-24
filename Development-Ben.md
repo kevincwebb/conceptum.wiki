@@ -42,7 +42,7 @@ To get a specific excerpt (or a filtered queryset) is more difficult than it wou
 
 
 # User Privileges
-It is important that we are all in agreement about how we limit user access to the site.  We don't want a group and boolean field that check exactly the same thing.
+It is important that we are all in agreement about how we limit user access to the site.  We don't want a group and boolean field that check exactly the same thing.  If anyone has different notions of how this does/should work let us know.
 
 Jump to:  
 [User-related Models](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#user-related-models)  
@@ -62,9 +62,9 @@ the 3rd party app 'authtools' provides our user model.  if you need to import th
 this provides the email and name fields, and it extends django.auth.AbstractBaseUser which include fields for password, is_active, is_staff, is_superuser, and probably more.
 
 ### profiles.ContributorProfile
-this is really poorly named.  I thought we would also have a BaseProfile, but we didn't need it.  Unfortunately the name was already in many places so I never changed it.  I don't know much about writing scripts but that may be a good idea.  For know just know that ContributorProfile represents any user's profile
+This is really poorly named.  I thought we would also have a BaseProfile, but we didn't need it.  Unfortunately the name was already in many places so I never changed it.  I don't know much about writing scripts but that may be a good idea.  For know just know that ContributorProfile represents any user's profile
 
-this provides fields for institution, homepage, and text_info. *(and, soon, is_contrib.)*  There are also fields interest_in_devel and interest_in_deploy which used in the user approval process.
+This model has fields: is_contrib, institution, homepage, and text_info.  There are also fields interest_in_devel and interest_in_deploy which are only used in the user approval process.
 
 Contributor has a one-to-one field with the User model.  If you have profile `p`, `p.user` is the associated user object.  The relationship also works backwards: if you have a user `u`, `u.profile` is the associated profile object.
 
@@ -73,14 +73,14 @@ allauth uses its own EmailAddress model that is associated with the User model b
 
 
 ## Hierarchy of User Privileges
-This has been my understanding of the privileges for sometime now.  I call them "privileges" to just to distinguish from "permissions" which are a specific type of django object. 
+This this is my understanding of user privileges.  I call them "privileges" to just to distinguish from "permissions" which are a specific type of django object.
 
 * All Superusers are Staff; all non-Staff should not be Superusers.
 * All Staff are Contributors; all non-Contributors are not Staff.
 * All Contributors are Base Users; all non-Base users are not contributors.
 
 
-Warning: It is possible to set `profile.is_contrib=False` and `user.is_staff=True` (or `is_staff=False` and `is_superuser=True`).  Don't do this.  By default relationships will be nested.  If you need to strip someone of their Contributor privilege, make sure to check Staff privilege and take it away as well.
+Warning: It is possible to set `profile.is_contrib=False` and `user.is_staff=True` (or `is_staff=False` and `is_superuser=True`).  Don't do this.  For example, if you need to strip someone of their Contributor privilege, make sure to check Staff privilege and take it away as well.
 
 ### User
 Everyone who visits the site is treated as a user.  If you are not dealing with user authentication, don't worry about Unverified or Inactive users.
@@ -99,7 +99,7 @@ When a user first creates an account, they receive an email with a link to verif
 After a new users has verified their account, they are added to a list of pending users.  When user is approved, `user.is_active = True`, and the user can log in and is a Base User
 
 ### "Base User"
-`user.is_authenticated = True`
+`user.is_authenticated = True`  
 
 Everyone using Conceptum (who is logged in) is a Base User.  There is no explicit "Bass User" model, field, permission, or group because this is every authenticated user of the site.  Checking if someone is a Base User is checking if they are logged in.
 
@@ -111,7 +111,7 @@ Base User Privileges include
 While the CI is being developed, there is not much that Bass Users can do.  They don't get to know much about the development process.
 
 ### Contributor
-_note: this has not been implemented yet_  
+_Newly Implemented!_  
 `user.profile.is_contrib = True`  
 
 This is every user who is contributing to the CI.  So far, this is probably most users we have been dealing with.
@@ -122,7 +122,11 @@ Contributor privileges include
 
 The reason this field is in the ContributorProfile model and not the User model is that we are not defining our own User model, but using the model from authtools (see above).  We could extend this and make our own, but it is easy to get to this field.  As long as you have access to a user object that has a related profile (as all users should), you can access `user.profile` and thus get `user.profile.is_contrib`
 
-When a profile is created, `profile.is_contrib` defaults to `profile.user.is_staff`.  Almost all users will be created via the signup process, so it will default to `False`.  During user approval, users approved as Contributors will have this field set to `True`
+`profile.is_contrib` defaults to `False`.  During user approval, users approved as Contributors will have this field set to `True`.  If you ever give someone staff privileges, make sure to also set `is_contrib=True`.
+
+##### Use method *can_contrib*() instead of field *is_contrib*
+Like I've said, everyone who is staff should be contrib, but to protect against the case where a staff has not been assigned contrib, use `profile.can_contrib()` to check for contrib privileges instead of `profile.is_contrib`.  This method returns `True` if and only if `profile.is_contrib==True` OR `profile.user.is_staff==True`
+
 
 
 ### Staff
@@ -156,7 +160,6 @@ http://django-braces.readthedocs.org/en/v1.4.0/access.html#loginrequiredmixin
 
     from braces.views import LoginRequiredMixin
 
-
     class SomeSecretView(LoginRequiredMixin, TemplateView):
         ...
 
@@ -170,18 +173,21 @@ https://docs.djangoproject.com/en/1.6/topics/auth/default/#the-login-required-de
         ...
 
 ### Contrib Required
+_Almost every page on our site right now should check if user is authenticated and can contribute_
 #### with CBV
 
     from django.views import TemplateView
 
-    from braces.views import UserPassesTestMixin
+    from braces.views import LoginRequiredMixin
+    from profiles.mixins import ContribRequiredMixin
 
+    class SomeContributorView(LoginRequiredMixin,
+                              ContribRequiredMixin,
+                              TemplateView):
+        ...
 
-    class SomeUserPassView(UserPassesTestMixin, TemplateView):
-        def test_func(self, user):
-            return user.profile.is_contrib
-
-I will probably write a ContribRequiredMixin in customauth.mixins
+##### ContribRequiredMixin
+Requires `request.user.profile.is_contrib==True`.  If false, raises a PermissionDenied / 403
 
 #### with FBV
 (I haven't actually tried this because I am using class based views)  
@@ -192,11 +198,13 @@ https://docs.djangoproject.com/en/1.5/topics/auth/default/#django.contrib.auth.d
     def is_contrib(user):
         return user.profile.is_contrib
 
+    # again, not having done this I'm not sure which needs to come first
+    @login_required
     @user_passes_test(is_contrib)
     def my_view(request):
         ...
 
-it would probably good for someone do make a decorator in the custom_auth app.  I don't know how to make decorators, but it would probably be only a couple lines and then anyone could just import `custom_auth.decorators.user_is_contrib` instead of defining the `is_contrib(user)` function in every file that needs it.
+It would probably good for someone do make a decorator in the profiles app.  I don't know how to make decorators, but it would probably be only a couple lines and then anyone could just import `profiles.decorators.user_is_contrib` instead of defining the `is_contrib(user)` function in every file that needs it.
 
 ### Staff Required
 #### with CBV
@@ -212,12 +220,12 @@ http://django-braces.readthedocs.org/en/v1.4.0/access.html#staffuserrequiredmixi
                             TemplateView):
 
 #### with FBV
-similar to Contrib Required above.  Again, a custom decorator wouldn't be a bad idea.
+similar to Contrib Required above.  Again, a custom decorator wouldn't be a bad idea.  This one could go in custom_auth.decorators.py.
 
 ### Some other ways to check
-...though using the views above is probably better.
+but it's probably better practice to use the design above.
 #### CBV
-you can apply function decorators to the dispatch method. You have to wrap them in the mothod_decorator decorator.  You can also do a check within the dispatch method.
+you can apply function decorators to the dispatch method. You have to wrap them in the method_decorator decorator.  You can also do a check within the dispatch method.
 
     from django.views import TemplateView
     from django.contrib.auth.decorators import login_required
