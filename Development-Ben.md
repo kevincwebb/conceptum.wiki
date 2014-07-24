@@ -294,9 +294,7 @@ I _think_ this is right. But I'm certainly not certain. It will take some playin
 
 ### Changing a model that is already in the database but not in South
 
-You will get an error!
-
-  **OperationalError: no such column: appname_model.newfield**
+You will get an error!  **OperationalError: no such column: appname_model.newfield**
 
 #### You need to add your app to South:
 1. don't change the fields yet, or comment them out
@@ -335,7 +333,7 @@ Make sure you don't add anything new between the time you last migrated everywhe
 
 Note: Two-scoops recommends adding a note to the README file that says in which commit we deleted the migrations.
 
-_references_
+_references_  
 [stackoverflow 1](http://stackoverflow.com/questions/12822584/how-to-reset-south-migrations-to-capture-the-current-state-of-my-django-models/12823039#12823039)  
 [stackoverflow 2](http://stackoverflow.com/questions/4625712/whats-the-recommended-approach-to-resetting-migration-history-using-django-sout) (check out the answer by hobs)
 
