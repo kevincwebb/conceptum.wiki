@@ -1,7 +1,7 @@
 #### Contents
 [Interviews](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#interviews)  
 [User Privileges](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#user-privileges)  
-[South miscellaneous](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#there-are-new-fields-in-the-profiles-model)  
+[South](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#using-south-migrations)  
 [Testing](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#testing)  
 [Forms](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#forms)  
 [Running multiple CI's on one site](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#running-multiple-cis-on-one-site)
