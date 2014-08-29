@@ -42,8 +42,6 @@ To get a specific excerpt (or a filtered queryset) is more difficult than it wou
 
 
 # User Privileges
-It is important that we are all in agreement about how we limit user access to the site.  We don't want a group and boolean field that check exactly the same thing.  If anyone has different notions of how this does/should work let us know.
-
 Jump to:  
 [User-related Models](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#user-related-models)  
 [Hierarchy](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#hierarchy-of-user-privileges)  
@@ -51,7 +49,6 @@ Jump to:
 [Groups](https://github.com/kevincwebb/conceptum/wiki/Development-Ben#where-do-groupspermissions-fit-into-this)  
 
 ## User-related Models
-Just so we're on the same page about what the models do
 ### authtools.models.User
 the 3rd party app 'authtools' provides our user model.  if you need to import the user model, do this at the top of your file
 
@@ -59,39 +56,39 @@ the 3rd party app 'authtools' provides our user model.  if you need to import th
     
     User = get_user_model()
 
-this provides the email and name fields, and it extends django.auth.AbstractBaseUser which include fields for password, is_active, is_staff, is_superuser, and probably more.
+The User model provides the email and name fields, and it extends django.auth.AbstractBaseUser which include fields for password, is_active, is_staff, is_superuser, and probably more.
 
 ### profiles.ContributorProfile
-This is really poorly named.  I thought we would also have a BaseProfile, but we didn't need it.  Unfortunately the name was already in many places so I never changed it.  I don't know much about writing scripts but that may be a good idea.  For know just know that ContributorProfile represents any user's profile
+This is poorly named.  I thought we would also have a BaseProfile, but we didn't need it.  Unfortunately the name still remains.  I don't know much about writing scripts but that may be a good idea.  For now just know that ContributorProfile represents any user's profile
 
 This model has fields: is_contrib, institution, homepage, and text_info.  There are also fields interest_in_devel and interest_in_deploy which are only used in the user approval process.
 
 Contributor has a one-to-one field with the User model.  If you have profile `p`, `p.user` is the associated user object.  The relationship also works backwards: if you have a user `u`, `u.profile` is the associated profile object.
 
 ### allauth.account.models.EmailAddress
-allauth uses its own EmailAddress model that is associated with the User model by foreignkey.  Don't confuse this with the `email` field in the user model.  If you are not dealing with auth-related functionality, you probably don't need to know that EmailAddresses exist
+allauth uses its own EmailAddress model that is associated with the User model by foreignkey.  Don't confuse this with the `email` field in the user model.  If you are not dealing with auth-related functionality, you probably don't need to know that EmailAddresses exist.
 
 
 ## Hierarchy of User Privileges
-This this is my understanding of user privileges.  I call them "privileges" to just to distinguish from "permissions" which are a specific type of django object.
+I call them "privileges" just to distinguish from "permissions" which are a specific type of django object.
 
-* All Superusers are Staff; all non-Staff should not be Superusers.
+* All Superusers are Staff; all non-Staff are not Superusers.
 * All Staff are Contributors; all non-Contributors are not Staff.
 * All Contributors are Base Users; all non-Base users are not contributors.
 
 
-Warning: It is possible to set `profile.is_contrib=False` and `user.is_staff=True` (or `is_staff=False` and `is_superuser=True`).  Don't do this.  For example, if you need to strip someone of their Contributor privilege, make sure to check Staff privilege and take it away as well.
+**Warning:** It is possible to set `profile.is_contrib=False` and `user.is_staff=True` (or `is_staff=False` and `is_superuser=True`).  Don't do this.  For example, if you need to strip someone of their Contributor privilege, make sure to check Staff privilege and take it away as well.
 
 ### User
 Everyone who visits the site is treated as a user.  If you are not dealing with user authentication, don't worry about Unverified or Inactive users.
 
 ##### Anonymous User
 `user.is_authenticated = False`  
-A user who is not authenticated (not logged in).  Anonymous users have almost no access to the site, except for pages like "home" and "about conceptum". Trying to access the rest of the site should redirect to login.
+A user who is not authenticated (not logged in).  Anonymous users have almost no access to the site, except for pages like "home" and "about conceptum". Trying to access the rest of the site should redirect to login.  Students following a test link will also be Anonymous Users
 
 ##### Unverified User
 `emailaddress.verified = False`  
-(this implies _`user.is_active = False`_)  
+(this implies `user.is_active = False`)  
 When a user first creates an account, they receive an email with a link to verify their account.  Until they do so, the account is unverified.  This field is in `allauth.models.EmailAddress.`  
 
 ##### Inactive User
@@ -111,7 +108,6 @@ Base User Privileges include
 While the CI is being developed, there is not much that Bass Users can do.  They don't get to know much about the development process.
 
 ### Contributor
-_Newly Implemented!_  
 `user.profile.is_contrib = True`  
 
 This is every user who is contributing to the CI.  So far, this is probably most users we have been dealing with.
@@ -120,12 +116,12 @@ Contributor privileges include
 * Everything a Bass User can do
 * All development related activity
 
-The reason this field is in the ContributorProfile model and not the User model is that we are not defining our own User model, but using the model from authtools (see above).  We could extend this and make our own, but it is easy to get to this field.  As long as you have access to a user object that has a related profile (as all users should), you can access `user.profile` and thus get `user.profile.is_contrib`
+The reason this field is in the ContributorProfile model and not the User model with the other permission fields is that we are not defining our own User model, but using the model from authtools (see above).  As long as you have access to a user object that has a related profile (as all users should), you can access `user.profile` and thus get `user.profile.is_contrib`
 
 `profile.is_contrib` defaults to `False`.  During user approval, users approved as Contributors will have this field set to `True`.  If you ever give someone staff privileges, make sure to also set `is_contrib=True`.
 
 ##### Use method *can_contrib*() instead of field *is_contrib*
-Like I've said, everyone who is staff should be contrib, but to protect against the case where a staff has not been assigned contrib, use `profile.can_contrib()` to check for contrib privileges instead of `profile.is_contrib`.  This method returns `True` if and only if `profile.is_contrib==True` OR `profile.user.is_staff==True`
+Like I've said, everyone who is staff should be contrib, but to protect against the case where a staff has not been assigned contrib, use `profile.can_contrib()` to check for contrib privileges instead of `profile.is_contrib`.  This method returns `True` if and only if `profile.is_contrib==True or profile.user.is_staff==True`
 
 
 
@@ -139,7 +135,9 @@ examples of Staff privileges:
 * edit any interviews (interviews app). Most users can only edit interviews that they themselves uploaded
 * can view the admin page
 
-There is currently no way to modify `is_staff` except by using the admin page.  A Superuser would have to do this.  I think this is okay design, because there will be very few staff users.  We could change create functionality to modify this field within the conceptum site, though.
+There is a "staff page" with links to all of the special things staff users can do.  The view and template for this page are in the innermost conceptum directory.
+
+There is currently no way to modify `is_staff` except by using the admin page.  A Superuser would have to do this.  I think this is okay design, because there will be very few staff users.
 
 ### Superuser
 `user.is_superuser = True`
@@ -173,7 +171,7 @@ https://docs.djangoproject.com/en/1.6/topics/auth/default/#the-login-required-de
         ...
 
 ### Contrib Required
-_Almost every page on our site right now should check if user is authenticated and can contribute_
+_Most pages on our site should probably check if user is authenticated and can contribute_
 #### with CBV
 
     from django.views import TemplateView
