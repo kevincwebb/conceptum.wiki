@@ -4,4 +4,4 @@ Welcome to the Conceptum wiki!
 
 [[Development]] is an area for developers to record development notes.
 
-If you're new to Conceptum, read * [[Getting Started]] to get your computer set up.
+If you're new to Conceptum, read [[Getting Started]] to get your computer set up.
