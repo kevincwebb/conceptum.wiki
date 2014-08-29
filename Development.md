@@ -1,3 +1,4 @@
+* [[Getting Started]]
 * [[Development/Ben]]
 * [[Development/Cynthia]]
 * [[Development/David]]
