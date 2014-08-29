@@ -12,6 +12,8 @@ When users attempt to access the site, they should be limited in what they can s
 2. CI users (Can see the CI and deploy it to a group of students.)
 3. Everyone else (Can't do much of anything.  Accounts in this state until we can verify they're faculty?)
 
+See [[Development Ben]] for a full explanation of user types and privileges.
+
 #### Voting
 
 As we choose concepts, create questions, etc., we'll need some mechanism for differentiating content quality.  CI contributors voting seems like a natural way to do choose among multiple options.  Might also include a mechanism for requiring votes for consensus (e.g., every contributor must agree before moving on to the next development stage). We also might want to investigate adding a Delphi Process (perhaps making it a standalone app). At least 4 CIs have used it to poll experts on relevant concepts, and it seems to be the preferred method of conducting that.
