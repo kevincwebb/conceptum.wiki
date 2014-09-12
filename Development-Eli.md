@@ -25,8 +25,17 @@ Emails are sent from custom_auth/views approve and reject functions. At the mome
 
 
 9/12/14
-
+##General model relations map
+<a href="http://imgur.com/oG3HzIA"><img src="http://i.imgur.com/oG3HzIA.jpg" title="Hosted by imgur.com" /></a>
 ##Survey app
+
+##Workflow
+
+1. Contributors select a concept to create a question for
+2. They see a list of all interview excerpts about that concept and use those to inform their question creation. The questions can be either multiple choice or free response. 
+3. Created questions can be viewed and edited. They can also be reverted back to a previous version if they have been edited. 
+4. Once enough questions have been made, an administrator can go through and select questions for the final version of the survey. This final version can be viewed by anybody, but questions can only be deleted by an administrator. 
+
 ###  Issue With how Questions are deleted with version control:
 
 When a question is created it is automatically assigned the next largest pk.
