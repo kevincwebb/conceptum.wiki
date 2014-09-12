@@ -26,10 +26,10 @@ Emails are sent from custom_auth/views approve and reject functions. At the mome
 
 9/12/14
 
-### Survey app
-##  Issue With how Questions are deleted with version control:
+##Survey app
+###  Issue With how Questions are deleted with version control:
 
-    When a question is created it is automatically assigned the next largest pk.
+When a question is created it is automatically assigned the next largest pk.
     If you create a question, say its pk = 5 and its concept is Concept A.
     Now you delete that question, and create another question under Concept B. It is also given pk = 5
     because thats the next available pk. This isn't a problem until you try to revert to old
