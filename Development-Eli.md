@@ -11,13 +11,6 @@ Thursday, July 3
 
 _edit by Ben: to clarify #3, the EmailAdress model (in allauth.account.models), which has a ForeignKey relationship to our User model, has a boolean field "verified"--this is the field that is marked here_
 
-## Groups : 
-
-I had to make a "Fixture" to set up the two user groups when you run syncdb. This file in in /conceptum/fixtures/initial_data.json. I hardcoded the primary keys for these in the .json file as 1 and 2, so can_contribCI is pk = 1 and can_useCI is pk = 2. 
-
-Read about fixtures here: https://docs.djangoproject.com/en/dev/howto/initial-data/
-
-You can reference these groups by pk, so this is important. Users are added to groups in Auth step 4, when their accounts are first made active. This is done in the custom_auth/views.py approve function, which is passed the group pk from the which_action function. 
 
 ## Permissions:
 
