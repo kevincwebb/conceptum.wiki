@@ -24,3 +24,23 @@ Once the users are separated into groups, adding permissions to those groups is 
 Emails are sent from custom_auth/views approve and reject functions. At the moment these email templates are in custom_auth/email but maybe should be moved to be with the other templates. Changing the location of the email templates would involve changing the paths in the approve and reject functions. 
 
 
+9/12/14
+
+### Survey app
+##  Issue With how Questions are deleted with version control:
+
+    When a question is created it is automatically assigned the next largest pk.
+    If you create a question, say its pk = 5 and its concept is Concept A.
+    Now you delete that question, and create another question under Concept B. It is also given pk = 5
+    because thats the next available pk. This isn't a problem until you try to revert to old
+    versions of the question beloging to Concept B. The deleted question for Concept A will appear under old versions
+    of the current question even though it isn't actually a version of same question, or even necessarily the same concept.
+    
+    This isn't an issue if the question you delete isn't the newest one.
+    If you have questions with pk = 1, 2, 3, 4, and delete question 2, then create
+    a new question, you will now have questions with pk= 1, 3, 4, 5, which does not create this issue.
+    
+    Could probably fix by creating a custom form to handle deleting the questions.
+    If the pk of the question being deleted is equal to FreeResponseQuestion.objects.all().order_by("-id")[0].id
+    then it is going to cause the version problem. The logic to fix this could also be put in the FreeResponse/MultipleChoice Add views. 
+    
