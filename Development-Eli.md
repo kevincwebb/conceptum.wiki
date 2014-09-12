@@ -29,12 +29,17 @@ Emails are sent from custom_auth/views approve and reject functions. At the mome
 <a href="http://imgur.com/oG3HzIA"><img src="http://i.imgur.com/oG3HzIA.jpg" title="Hosted by imgur.com" /></a>
 ##Survey app
 
-##Workflow
+###Workflow
 
 1. Contributors select a concept to create a question for
 2. They see a list of all interview excerpts about that concept and use those to inform their question creation. The questions can be either multiple choice or free response. 
 3. Created questions can be viewed and edited. They can also be reverted back to a previous version if they have been edited. 
 4. Once enough questions have been made, an administrator can go through and select questions for the final version of the survey. This final version can be viewed by anybody, but questions can only be deleted by an administrator. 
+
+### A note about version control & index templates / forms
+
+In order to customize the layout of the page, I spent a lot of time making templates for the survey app. All of the pages with the scrollable tables were made by hand. In retrospect, it would have been more robust had I done this process using django forms to generate the template instead. For future development I would recommend against doing it the way I did if avoidable. 
+
 
 ###  Issue With how Questions are deleted with version control:
 
