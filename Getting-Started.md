@@ -18,7 +18,7 @@
 
         pip install -r requirements/local.txt
 
-1. Set up your database
+1. Set up your database.  Go into the conceptum folder (/conceptum/conceptum) and run:
 
         ./manage.py syncdb
 
