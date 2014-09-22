@@ -6,7 +6,8 @@
 
     Then read [this](http://virtualenvwrapper.readthedocs.org/en/latest/) to finish the virtualenv setup process
     Make sure you create your virtualenv using python 2.7.  You can do that by saying
-         virtualenv --python=/path/to/python2.7 myvirtualenv
+         
+        virtualenv --python=/path/to/python2.7 myvirtualenv
 
 1. Create a working directory
 
