@@ -21,6 +21,10 @@
 
         pip install -r requirements/local.txt
 
+1. Next, you will have to run a script to fix a comments bug.  In the top conceptum folder, run
+
+        ./threadedcomments_fix.sh
+
 1. Set up your database.  Go into the conceptum folder (/conceptum/conceptum).  First you will need to make manage.py executable.  Do this by running
 
         chmod a+r manage.py
