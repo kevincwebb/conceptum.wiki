@@ -2,7 +2,7 @@
 
 1. Virtualenv is so highly recommended that it might as well be a requirement.  Install and set up virtualenvwrapper (which includes virtualenv)
 
-        pip instal virtualenvwrapper
+        pip install virtualenvwrapper
 
     Then read [this](http://virtualenvwrapper.readthedocs.org/en/latest/) to finish the virtualenv setup process
     Make sure you create your virtualenv using python 2.7.  You can do that by saying
@@ -27,7 +27,7 @@
 
 1. Set up your database.  Go into the conceptum folder (/conceptum/conceptum).  First you will need to make manage.py executable.  Do this by running
 
-        chmod a+r manage.py
+        chmod a+x manage.py
 
     next run:
 
