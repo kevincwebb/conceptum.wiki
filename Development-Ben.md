@@ -282,7 +282,7 @@ Basically, anytime you pull you should run migrate, then syncdb.  No app is mana
 #### Updating a model
 1. If you add a new field to a model, you need to create a migration.
 
-        $ python manage.py schemamigration newapp --auto
+        $ python manage.py schemamigration appname --auto
 
     Again, only one person should do this and everyone will just pull the same migration
 
