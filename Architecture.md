@@ -1,4 +1,6 @@
-This is where you can find documentation on each of our apps, and the project as a whole.
+This is where you can find information specific to our project, including documentation for each app and for other functionality not specific to any app.
+
+Check out [[Design Overview]]
 
 List of apps:
 * custom_auth
@@ -7,3 +9,6 @@ List of apps:
 * nodemanager - see [[Detailed Overview of Stage 1]]
 * [[Profiles]]
 * ranking
+
+Other important details of the site:
+* [[User Privileges]]
