@@ -3,6 +3,9 @@ This page contains useful references for developers.
 Tools that are important to know about:
 * South - [[How to use South]]
 
+Potentially-useful notes on using Django:
+*[[Forms]]
+*[[Tests]]
 
 Developer notes:
 * [[Development/Ben]]
