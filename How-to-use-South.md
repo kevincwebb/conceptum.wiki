@@ -1,5 +1,5 @@
 # Using South migrations
-Almost all of our apps should be using South. If you make an app that includes a model, and there is any chance that anyone will be changing that model (e.g. adding, removing, or changing a field), then you should add the app to South _from the beginning_, before ever running `syncdb` on the app.
+Almost all of our apps should be using South. If you make an app that includes a model, and there is any chance that anyone will be changing that model in the future (e.g. adding, removing, or changing a field), then you should add the app to South _from the beginning_, before ever running `syncdb` on the app.
 
 
 ### The right way
@@ -18,9 +18,7 @@ Almost all of our apps should be using South. If you make an app that includes a
 
         $ python manage.py migrate appname --fake
 
-1. (Now you are allowed to syncdb.)
-
-Basically, anytime you pull you should run migrate, then syncdb.  No app is managed by both, but if someone has just added a new app to south it's best to migrate first.  Otherwise that app will be syncdb'd and then you'll have to use migrate --fake for that app.
+1. Now you are allowed to syncdb. (Basically, anytime you pull you should run migrate, then syncdb.  No app is managed by both, but if someone has just added a new app to south it's best to migrate first.  Otherwise that app will be syncdb'd and then you'll have to use migrate --fake for that app.)
 
 #### Updating a model
 1. If you add a new field to a model, you need to create a migration.
