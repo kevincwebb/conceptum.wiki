@@ -2,7 +2,7 @@ This is where you can find documentation on each of our apps, and the project as
 
 List of apps:
 * custom_auth
-* [[Exam]]
+* [[App/Exam]]
 * interviews
 * nodemanager
 * profiles
