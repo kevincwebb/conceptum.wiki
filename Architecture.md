@@ -4,6 +4,6 @@ List of apps:
 * custom_auth
 * [[Exam]]
 * interviews
-* nodemanager
+* nodemanager - see [[Detailed Overview of Stage 1]]
 * [[Profiles]]
 * ranking
