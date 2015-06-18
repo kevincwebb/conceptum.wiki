@@ -1,3 +1,9 @@
+(sidebar in development)
 * [[Architecture]]
-    * [[Exam]]
+    * [[Design Overview]]
+    * Apps
+        * [[Exam]]
+        * [[Interviews]]
+        * [[Detailed Overview of Stage 1]]
+        * [[Profiles]]
 * [[Development]]
