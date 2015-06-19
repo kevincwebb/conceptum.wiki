@@ -1,4 +1,5 @@
 (sidebar in development)
+[[Home]]
 * [[Architecture]]
     * [[Design Overview]]
     * Apps
