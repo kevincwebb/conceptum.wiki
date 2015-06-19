@@ -5,7 +5,7 @@ First, if you need to set up Conceptum on your computer for development, go to [
 Tools that are important to know about:
 * South - [[How to use South]]
 
-Potentially-useful notes on using Django:
+Useful tips for using Django:
 * [[Forms]]
 * [[Tests]]
 
