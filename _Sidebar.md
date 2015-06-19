@@ -3,10 +3,12 @@
 * [[Architecture]]
     * [[Design Overview]]
     * Apps
+        * [[Custom_auth]]
         * [[Exam]]
         * [[Interviews]]
         * [[Detailed Overview of Stage 1]]
         * [[Profiles]]
+        * [[Ranking]]
     * Project details
         * [[User Privileges]]
 * [[Development]]
