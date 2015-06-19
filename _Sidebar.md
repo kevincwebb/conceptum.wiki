@@ -24,4 +24,4 @@
 
 
 
-([[about the sidebar]])
+([[using this wiki]])
