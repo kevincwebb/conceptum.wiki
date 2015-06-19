@@ -10,5 +10,5 @@ List of apps:
 * [[Profiles]]
 * ranking
 
-Other important details of the site:
+Other important details of the project:
 * [[User Privileges]]
