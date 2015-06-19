@@ -16,6 +16,7 @@
         * [[South]]
     * Tips
         * [[Forms]]
+        * [[URL Namespaces]]
         * [[Tests]]
     * Developer Notes
         * [[Development/Ben]]
