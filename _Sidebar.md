@@ -1,4 +1,4 @@
-(sidebar in development)
+(sidebar in development)  
 [[Home]]
 * [[Architecture]]
     * [[Design Overview]]
