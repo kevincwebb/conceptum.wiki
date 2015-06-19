@@ -7,6 +7,8 @@
         * [[Interviews]]
         * [[Detailed Overview of Stage 1]]
         * [[Profiles]]
+    * Project details
+        * [[User Privileges]]
 * [[Development]]
     * [[Getting Started]]
     * Tools
@@ -19,3 +21,7 @@
         * [[Development/Eli]]
         * [[Development/Gautam]]
         * [[Development/Kevin]]
+
+
+
+([[about the sidebar]])
