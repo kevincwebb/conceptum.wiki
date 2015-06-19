@@ -8,6 +8,7 @@
         * [[Detailed Overview of Stage 1]]
         * [[Profiles]]
 * [[Development]]
+    * [[Getting Started]]
     * Developer Notes
         * [[Development/Ben]]
         * [[Development/Eli]]
