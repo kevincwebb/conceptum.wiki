@@ -8,3 +8,8 @@
         * [[Detailed Overview of Stage 1]]
         * [[Profiles]]
 * [[Development]]
+    * Developer Notes
+        * [[Development/Ben]]
+        * [[Development/Eli]]
+        * [[Development/Gautam]]
+        * [[Development/Kevin]]
