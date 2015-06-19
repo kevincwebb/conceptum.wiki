@@ -9,6 +9,11 @@
         * [[Profiles]]
 * [[Development]]
     * [[Getting Started]]
+    * Tools
+        * [[South]]
+    * Tips
+        * [[Forms]]
+        * [[Tests]]
     * Developer Notes
         * [[Development/Ben]]
         * [[Development/Eli]]
