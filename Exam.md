@@ -4,6 +4,9 @@ _note: I focused on the distribution aspect of this app, and that is what I am d
 
 The Exam app is a way to distribute Exams and Surveys to students and save their responses. Contributors will create, edit, discuss, and vote on questions, which will be version controlled. Each question is linked to a concept (and each concept falls under the umbrella of a larger module). This allows the exam to be separated by modules, so that a professor can select the parts of the exam relevant to their course.
 
+## Two Apps in One
+Checkout [[Url Namespaces]] to see how this app is used for both surveys and CIs
+
 ## Distribution overview
 A distributor (a professor currently teaching the course) will input information about the course, choose which modules to include, set an expiration date, input a list of emails, and send the test. Each student will receive an email with a unique link to take the test. After a student has submitted an exam, that link cannot be reused.
 
