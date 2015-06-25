@@ -13,6 +13,7 @@ A distributor (a professor currently teaching the course) will input information
 
 In more detail: after entering course information and selecting modules, a ResponseSet is created. This is the root object for all of the individual ExamResponses that will be sent to students. Now, the distributor can view a page for that ResponseSet and input emails to send out the test. For each email, an ExamResponse is created with a unique key that will be part of the link. Also created for each email are FreeResponseResponse and MultipleChoiceResponse objects for each question in the selected modules. The distributor can see what students have submitted exams and which students have not. Exams can be re-sent to unresponsive students, and new emails can be added.
 
+_IMPORTANT NOTE: This app has a dependency on allauth for some of the behind-the-scences email generation in ExamResponse.send(). We realize this isn't best practice, or is at least hacky, but didn't want to re-write email generation since allauth already does it well._
 
 
 ## Models
