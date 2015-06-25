@@ -14,6 +14,7 @@ A distributor (a professor currently teaching the course) will input information
 In more detail: after entering course information and selecting modules, a ResponseSet is created. This is the root object for all of the individual ExamResponses that will be sent to students. Now, the distributor can view a page for that ResponseSet and input emails to send out the test. For each email, an ExamResponse is created with a unique key that will be part of the link. Also created for each email are FreeResponseResponse and MultipleChoiceResponse objects for each question in the selected modules. The distributor can see what students have submitted exams and which students have not. Exams can be re-sent to unresponsive students, and new emails can be added.
 
 
+
 ## Models
 In this section we elaborate on the models and some of their fields and methods
 ### Exam
@@ -69,6 +70,11 @@ Records the response to a FreeResponseQuestion
 
 #### MultipleChoiceResponse
 Records the response to a MultipleChoiceQuestion
+
+
+## Question Versioning
+We use [[django-reversion]] to keep track of versions of questions. 
+
 
 ## TODO
 * Exams are supposed to be modular, so distributors should be able to select which modules to include. Because stage 1 (choosing concepts) is not finished, we weren't sure how to implement this yet.
