@@ -1,6 +1,4 @@
 # Exam
-_note: I focused on the distribution aspect of this app, and that is what I am documenting in detail. Someone else will need to take care of documenting other aspects of this app. Also, this app and the survey app are very related and may need to be combined, or certain parts may need to be moved from the survey app to this app. --Ben_
-
 
 The Exam app is a way to distribute Exams and Surveys to students and save their responses. Contributors will create, edit, discuss, and vote on questions, which will be version controlled. Each question is linked to a concept (and each concept falls under the umbrella of a larger module). This allows the exam to be separated by modules, so that a professor can select the parts of the exam relevant to their course.
 
@@ -60,7 +58,5 @@ Records the response to a FreeResponseQuestion
 Records the response to a MultipleChoiceQuestion
 
 ## TODO
-* connect this app with the surveys app
-* incorporate stage management into this app, once Stages app is available.  i.e., an exam (there will probably only be one exam and one survey) should only be available for distribution once it has been finalized and we are in the distribution stage.
 * Exams are supposed to be modular, so distributors should be able to select which modules to include. Because stage 1 (choosing concepts) is not finished, we weren't sure how to implement this yet.
 * optional: auto-delete expired exams. Right now, staff users have access to the CleanUpView, where they can manually delete expired exams.  [This SO post](http://stackoverflow.com/a/11789141) might be a good place to look for tips.
