@@ -2,8 +2,9 @@ This page contains useful references for developers.
 
 First, if you need to set up Conceptum on your computer for development, go to [[Getting Started]]
 
-Tools that are important to know about:
-* South - [[South]]
+Tools that you may need to know about:
+* [[django-reversion]]
+* **[[South]]** (very important)
 
 Useful tips for using Django:
 * [[Forms]]
