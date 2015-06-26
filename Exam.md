@@ -74,7 +74,15 @@ Records the response to a MultipleChoiceQuestion
 
 
 ## Question Versioning
-We use [[django-reversion]] to keep track of versions of questions. 
+We use [[django-reversion]] to keep track of versions of questions.  FreeResponseQuestion, MultipleChoiceQuestion, and MultipleChoiceOption are registered with reversion in admin.py. MultipleChoiceQuestions are set up to follow changes to related MultipleChoiceOptions, so versions of these models are grouped in the same revision.
+
+#### get_unique_versions()
+We wrote this function because `reversion.get_unique_for_object(obj)` doe not provide the behavior we want.
+
+1. `get_unique_for_object` does not filter duplicate objects unless they are adjacent in the list `get_for_object(obj)`, which returns versions sorted by date created. So, if we are currently on a version called `B` and there is an old version `A`, the list of versions is `[B, A]`. If we revert to version `A`, we'd like to see the list of versions as `[A, B]`, but `get_unique_for_object` gives us `[A, B, A]`.
+1. `get_unique_for_object` compares versions by their `serialized_data` attribute. A question's serialized data includes all of its fields, but not reverse relations (`multiplechoiceoption_set`). If a question's options have changed, we want to see that this is a new version even if the question is not changed.
+
+`get_unique_versions()` can be called on any question object, which gives a version list as we desire it. Note that if the question is a MultipleChoiceQuestion, this list is neither a subset nor superset of the list returned by get_unique_for_object.  If the question is a FreeResponseQuestion, our list is a subset of `get_unique_for_object`.
 
 
 ## TODO
