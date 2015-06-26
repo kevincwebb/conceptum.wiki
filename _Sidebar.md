@@ -13,6 +13,7 @@
 * [[Development]]
     * [[Getting Started]]
     * Tools
+        * [[django-reversion]]
         * [[South]]
     * Tips
         * [[Forms]]
