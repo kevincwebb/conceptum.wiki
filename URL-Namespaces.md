@@ -53,7 +53,7 @@ In order to reuse all views, but keep urls separate, we use namespaces. In exam.
         url(r'^CI/', include(exam_patterns, app_name='exam', namespace='CI_exam')),
     )
 
-After doing a few more tricks in the views, we have 3 ways to reverse urls
+After doing a few more tricks in the views, we will have 3 ways to reverse urls:
 
 * use `exam:create` to redirect to the create page for whichever app is current
 * use `survey:create` to redirect to the survey create page (regardless of current app)
