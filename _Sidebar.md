@@ -1,4 +1,5 @@
 [[Home]]
+([[using this wiki]])
 * [[Architecture]]
     * [[Design Overview]]
     * Apps
@@ -25,7 +26,3 @@
         * [[Development/Eli]]
         * [[Development/Gautam]]
         * [[Development/Kevin]]
-
-
-
-([[using this wiki]])
