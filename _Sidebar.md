@@ -1,5 +1,5 @@
 [[Home]]  
-([[using this wiki]])
+[[Using this wiki]]
 * [[Architecture]]
     * [[Design Overview]]
     * Apps
