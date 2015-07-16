@@ -1,5 +1,5 @@
 #TODO List
-This is a place to keep track of what work needs to be done.
+This is a place to record the work that needs to be done.
 
 # Big Picture
 
