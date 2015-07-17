@@ -44,3 +44,6 @@ individual apps would not know about the stage manager
     * This may be useless because modular tests are difficult to statistically validate.
 * Randomization:
     * Add the ability to group questions that have dependencies so that they can be treated as a single unit during randomization
+* Question images:
+    * resize upon uploading (in question Add or Edit view)
+    * make sure they display as a nice size in TakeTestView
