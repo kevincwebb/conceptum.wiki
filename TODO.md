@@ -52,3 +52,6 @@ individual apps would not know about the stage manager
     * The only exception is in DistributeView, which is only visible to the original instructor
     * Instructors need to be able to connect test to students
     * student email data needs to be deleted once the instructor doesn't need it anymore
+* Student consent:
+    * we save whether or not a student gives consent to be used for research
+    * we do not yet use this information to do any filtering
