@@ -42,7 +42,5 @@ individual apps would not know about the stage manager
 * Make modular exams? 
     * Divide Exams into modules (groups of questions by high-level concept), and instructors can choose which modules are relevant to their classes. 
     * This may be useless because modular tests are difficult to statistically validate.
-* Enable randomization of questions
-    * The attribute exists (on the Exam model), but nothing is ever done with it.
-    * Question options should not be randomized
+* Randomization:
     * Add the ability to group questions that have dependencies so that they can be treated as a single unit during randomization
