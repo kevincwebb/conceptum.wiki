@@ -47,3 +47,8 @@ individual apps would not know about the stage manager
 * Question images:
     * resize upon uploading (in question Add or Edit view)
     * make sure they display as a nice size in TakeTestView
+* Anonymizing data:
+    * tests always identified by their key, not student email
+    * The only exception is in DistributeView, which is only visible to the original instructor
+    * Instructors need to be able to connect test to students
+    * student email data needs to be deleted once the instructor doesn't need it anymore
