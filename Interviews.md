@@ -6,7 +6,7 @@ An interview is comprised of 2 models: an interview and many excerpts.  The inte
 
 ### InterviewGroup
 * **name**
-* **unlocked**
+* **unlocked** - Defaults to True. There should usually only be one unlocked group - the one corresponding to the current stage of development. Once that stage is complete, this variable should be set to False. Users should not be allowed to add or edit interviews to locked groups (this is done in the Views).
 
 InterviewGroup is how we re-use this app for multiple stages in CI development. For example, at first we will be conducting preliminary interviews. This data will be used to develop a survey. After sending out the survey, we might conduct student interviews in response to the survey, but these interviews should be separate from our group of preliminary interviews. Since we are in a later stage, the preliminary interviews should be locked - we can reference the data but not add new interviews to this group.
 
@@ -46,5 +46,23 @@ To do a lookup by GenericForeignKey is more difficult than it would be with a re
     topic_type = ContentType.objects.get_for_model(concept) 
     excerpt_list = Excerpt.objects.filter(content_type__pk=topic_type.id, object_id=topic.id)
 
-## Temporary Models
-### DummyConcept
+#### Why a generic relation?
+Generic relations are less convenient to use. But the advantage is that it allows us to categorize excerpts by things other than just concepts. For example, it might be useful to conduct interviews about an exam, in which case each excerpt would be related to a question, not a concept.
+
+## Temporary Model - DummyConcept
+This model exists for development purposes because the Stage 1 app was not complete. This model is used throughout the Interviews and Exam app to represent a concept. In most places, it is imported as follows
+
+    from interviews.models import DummyConcept as Concept
+
+So, when the actual concept model is ready, simply change this to
+
+    from nodemanager.models import ActualConceptModel as Concept
+
+and everything should work.
+
+#### get_concept_list()
+Similar to to DummyConcept, we are waiting on a function that will return a list of all finalized concepts. In the mean time, this function returns a list of 4 concepts, 'Concept A' through 'Concept D'. It creates them if they do not exist, or returns the existing objects.
+
+When the final function is ready,
+
+    from nodemanager.models import get_final_concepts_function as get_concept_list
