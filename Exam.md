@@ -13,30 +13,56 @@ A distributor (a professor currently teaching the course) will input information
 
 In more detail: after entering course information and selecting modules, a ResponseSet is created. This is the root object for all of the individual ExamResponses that will be sent to students. Now, the distributor can view a page for that ResponseSet and input emails to send out the test. For each email, an ExamResponse is created with a unique key that will be part of the link. Also created for each email are FreeResponseResponse and MultipleChoiceResponse objects for each question in the selected modules. The distributor can see what students have submitted exams and which students have not. Exams can be re-sent to unresponsive students, and new emails can be added.
 
-_IMPORTANT NOTE: This app has a dependency on allauth for some of the behind-the-scences email generation in ExamResponse.send(). We realize this isn't best practice, or is at least hacky, but didn't want to re-write email generation since allauth already does it well._
+_IMPORTANT NOTE: This app has a dependency on allauth for some of the behind-the-scences email generation in ExamResponse.send(). Maybe this isn't best practice, or is at least hacky, but we didn't want to re-write email generation since allauth already does it well._
 
 
 ## Models
 In this section we elaborate on the models and some of their fields and methods
 ### Exam
 Represents a collection of questions that can be used as a concept inventory, survey, or other form of exam.
-* **stage** - an EnumField (from django-enumfield) that is either DEV, DIST, or CLOSED. An exam's related question objects can only be edited when it is in the DEV stage (the save() method in the Question model throws an IntegrityError if not)
-* **kind** - an EnumField (from django-enumfield). There are two kind of exams, SURVEY and CI, although in the future if it is useful to have another kind of exam this could easily be added to the ExamKind class in models.py. CIs should not have multiple choice questions.
 
-The methods `can_develop()`, `can_distribute()`, `is_survey()`, and `is_CI()` are simple ways to check the **stage** or **kind** attributes.
+##### Fields
+* **name**
+* **description**
+* **randomize** - this boolean is set during exam finalization. If False, questions should be numbered. If True, question order is randomized for each distributed test.
+* **stage** - an EnumField (from django-enumfield) that is either DEV, DIST, or CLOSED. An exam's related question objects can only be edited when it is in the DEV stage (the save() method in the Question model throws an IntegrityError if not)
+* **kind** - an EnumField (from django-enumfield). There are two kind of exams, SURVEY and CI. If in the future it is useful to have another kind of exam this could easily be added to the ExamKind class in exam/models.py. CIs should not have multiple choice questions.
+
+##### Methods
+The methods `can_develop()`, `can_distribute()`, `is_survey()`, and `is_CI()` are convenient ways to check the **stage** or **kind** attributes.
 
 ### Question
-Abstract base class that represents one question within an exam.
+Class that represents one question within an exam.
 
-Questions are linked to Concepts by GenericForeignKey, which is comprised of 3 fields: content_type, content_id, and content_object. See[Django Generic Relations](https://docs.djangoproject.com/en/1.6/ref/contrib/contenttypes/#id1) for more explanation of these. This is a generic relationship because in the early days we thought there would be different kinds of concept models.
+##### Fields
+* **exam** - related Exam object this question belongs to
+* **is_multiple_choice** - boolean to mark if this is a multiple choice question or free response question
+* concept - a [Generic Relations](https://docs.djangoproject.com/en/1.6/ref/contrib/contenttypes/#id1).  This is a generic relationship because in the early days we thought there would be different kinds of concept models. Now it's a slight inconvenience that wasn't worth changing.
+    * **content_type**
+    * **object_id**
+    * **content_object**
+* **question** - the actual question text
+* **number** - used to order questions. The number is set during exam finalization at the end of the development stage.
+* **image** - a field to upload images.
+* **rank** - _this field is not currently used_ and should probably be removed because there will be a separate app for ranking
+* **optional** - _this field is not currently used_
 
-* **get_unique_versions(self)** see the section on question versioning for more explanation.
+##### Methods
+* **multiplechoiceoption_set(self)** - Returns a queryset of the MultipleChoiceOptions associated with this question, if this is a multiple choice question. If this is a free response question, returns `None`.
+* **get_unique_versions(self)** - Returns a list of all unique Version objects for this question. See the section below on question versioning for details.
 
 ### FreeResponseQuestion
-Subclass of Question. Doesn't provide any new fields or methods to the Question class.
+Subclass of Question. This is a [proxy model](https://docs.djangoproject.com/en/1.6/topics/db/models/#proxy-models), which means that there is no FreeResponseQuestion in the database; all FreeResponseQuestions are just Questions. In Python though, this is a useful separate class.
+
+##### FreeResponseManager
+This is the default manager for FreeResponseQuestion. It only queries question objects that have `is_multiple_choice=False`. When the `create` method is called, it sets `is_multiplce_choice=False`.
 
 ### MultipleChoiceQuestion
-Subclass of Question. Only adds one field, a boolean 'randomize'.
+Subclass of Question. Works just like FreeResponseQuestion above, with 2 additional methods.
+
+##### Methods
+* **correct_option(self)**
+* **revision_revert(self)**
 
 ### MultipleChoiceOption
 Related by ForeignKey to a MultipleChoiceQuestion. Stores the text of a multiple choice option
