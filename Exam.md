@@ -61,11 +61,18 @@ This is the default manager for FreeResponseQuestion. It only queries question o
 Subclass of Question. Works just like FreeResponseQuestion above, with 2 additional methods.
 
 ##### Methods
-* **correct_option(self)**
-* **revision_revert(self)**
+* **correct_option(self)** - Returns the option that is correct. Has the `@Property` decorator, so you can access this as if it were an attribute on the model.
+* **revision_revert(self, revision)** - Revert to `revision`, reverting the MultipleChoiceQuestion and all associated MultipleChoiceOptions, deleting any options created since the old revision. See the section below on question versioning for details.
 
 ### MultipleChoiceOption
-Related by ForeignKey to a MultipleChoiceQuestion. Stores the text of a multiple choice option
+Represents one option in the set of choices for a multiple choice question.
+
+##### Fields
+* **question** - the related MultipleChoiceQuestion
+* **text**
+* **index** - use this field to order options. 1-based indexing.
+* **is_correct** - mark this option as the correct answer. Only one answer per question should be marked as correct.
+* **rank** - _this field is not currently used_ and should probably be removed because there will be a separate app for ranking
 
 ### ResponseSet
 When an instructor distributes an exam, the individual exams (ExamResponse) are all connected to one ResponseSet that holds information for that distribution.
@@ -102,14 +109,29 @@ Records the response to a MultipleChoiceQuestion
 ## Question Versioning
 We use [[django-reversion]] to keep track of versions of questions.  FreeResponseQuestion, MultipleChoiceQuestion, and MultipleChoiceOption are registered with reversion in admin.py. MultipleChoiceQuestions are set up to follow changes to related MultipleChoiceOptions, so versions of these models are grouped in the same revision.
 
-#### get_unique_versions()
-We wrote this function because `reversion.get_unique_for_object(obj)` doe not provide the behavior we want.
+#### Question.get_unique_versions()
+We wrote this function because `reversion.get_unique_for_object(obj)` does not provide the behavior we want.
 
 1. `get_unique_for_object` does not filter duplicate objects unless they are adjacent in the list `get_for_object(obj)`, which returns versions sorted by date created. So, if we are currently on a version called `B` and there is an old version `A`, the list of versions is `[B, A]`. If we revert to version `A`, we'd like to see the list of versions as `[A, B]`, but `get_unique_for_object` gives us `[A, B, A]`.
 1. `get_unique_for_object` compares versions by their `serialized_data` attribute. A question's serialized data includes all of its fields, but not reverse relations (`multiplechoiceoption_set`). If a question's options have changed, we want to see that this is a new version even if the question is not changed.
 
 `get_unique_versions()` can be called on any question object, which gives a version list as we desire it. Note that if the question is a MultipleChoiceQuestion, this list is neither a subset nor superset of the list returned by get_unique_for_object.  If the question is a FreeResponseQuestion, our list is a subset of `get_unique_for_object`.
 
+#### MultipleChoiceQuestion.revision_revert()
+Since a MultipleChoiceQuestion is tied with its related MultipleChoiceOptions, we cannot revert just the question, as we do with FreeResponseQuestions. We need to revert all objects in the revision. Normally, this is done using the revert() method in the django-reversion Revision model.
+
+This is a re-write of `reversion.models.Revision.revert(delete=True)` to work with our
+specific case of the MultipleChoiceQuestion proxy model. Using django-reversion's
+revision.revert() method throws a RegistrationError ("<class 'exam.models.Question'>
+has not been registered with django-reversion").
+        
+Django-reversion is supposed to work with proxy models (see django-reversion issue #134,
+when this problem was supposedly fixed). However, Revision.revert() does not work with
+our proxy model, but we were able to change one line to make it work.
+        
+The problem was that `version.object.__class__` is Question (not registered with
+reversion, caused an error). However, `version.object_version.object.__class__` is
+MultipleChoiceQuestion, which is what we want.
 
 ## TODO
 * Exams are supposed to be modular, so distributors should be able to select which modules to include. Because stage 1 (choosing concepts) is not finished, we weren't sure how to implement this yet.
