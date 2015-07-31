@@ -61,3 +61,4 @@ individual apps would not know about the stage manager
 * Student consent:
     * we already record whether or not a student gives consent to be used for research
     * we do not yet use this information to do any filtering
+* optional: auto-delete expired exams. Right now, staff users have access to the CleanUpView, where they can manually delete expired exams.  [This SO post](http://stackoverflow.com/a/11789141) might be a good place to look for tips.
