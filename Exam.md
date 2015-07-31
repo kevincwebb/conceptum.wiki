@@ -137,3 +137,8 @@ our proxy model, but we were able to change one line to make it work.
 The problem was that `version.object.__class__` is Question (not registered with
 reversion, caused an error). However, `version.object_version.object.__class__` is
 MultipleChoiceQuestion, which is what we want.
+
+## Stage Transitions
+### Finalization
+### Closing
+### Copying
