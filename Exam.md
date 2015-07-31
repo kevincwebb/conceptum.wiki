@@ -77,33 +77,38 @@ Represents one option in the set of choices for a multiple choice question.
 ### ResponseSet
 When an instructor distributes an exam, the individual exams (ExamResponse) are all connected to one ResponseSet that holds information for that distribution.
 
-First, a ResponseSet is created with course and instructor information and modules are selected.  Then, emails are supplied and an ExamResponse is created for each email address.  Each ExamResponse has a ForeignKey relationship with the ResponseSet.
+First, an instructor creates ResponseSet with course and instructor information.  Then, the instructor enters a list of email addresses and an ExamResponse is created for each email.  Each ExamResponse has a ForeignKey relationship with the ResponseSet.
 
 * **created**
 * **instructor**
 * **course**
 * **pre_test** - True  implies the test was given as a pre_test, and a post_test should follow. False implies the test was given as a post-test (there may not have been a pre-test).
 * **exam** - ForeignKey to an Exam object
-**modules** - has not been implemented. Will likely be a ManyToManyField with a module object or equivalent.
 
 ### ExamResponse
 A model for distributing and saving a student's responses to an exam.  Specific responses to questions are stored in QuestionResponses.  To get a queryset of QuestionResponses associated with an ExamResponse, use self.freeresponseresponse_set or multiplechoiceresponse_set
 
+##### Fields
 * **key** - Every ExamResponse has a unique 64-digit key. Use objects.create() to create a new ExamResponse with an automatically generated key. This field is the primary_key for this model.
 * **response_set** - ForeignKey to the ResponseSet this ER is associated with.
 * **respondent** - Email address the ER was sent to.
 * **expiration_datetime** - If the ER has expired, it should not be available for a student to access.  Expired, unsubmitted responses can be deleted by a staff user.
 * **sent** - This field is set in the send() method.
+* **consented_to_research** - records whether or not the student has consented to being used for research. When compiling statistics, ExamResponses should be filtered by `consented_to_research=True`. For students who have not consented, only their own instructor should be able to see their responses, and these responses should be deleted once their instructor does not need them.
 * **submitted** - Date submitted.  Defaults to None, which means that this ER has not been submitted yet.  If submitted is not None, it should not be available.
 
 ### QuestionResponse
 Abstract base class for *Response models.  Subclasses should define a "question" field that is a ForeignKey to a *Question model.
 
-#### FreeResponseResponse
-Records the response to a FreeResponseQuestion
+##### Fields
+* **exam_response**
+* **number** - This is the order of questions used when a student takes the test. When an ExamResponse is created, the numbers are assigned to QuestionResponses.  This field is necessary so that if an Exam has randomized questions, we can number QuestionResponses randomly while saving the order that the Questions appeared in for each ExamResponse. If the exam is not randomized, the number will match the corresponding Question number in the Exam.
 
-#### MultipleChoiceResponse
-Records the response to a MultipleChoiceQuestion
+### FreeResponseResponse
+Records the response text to a FreeResponseQuestion.
+
+### MultipleChoiceResponse
+Records the selected MultipleChoiceOption to a MultipleChoiceQuestion.
 
 
 ## Question Versioning
@@ -132,7 +137,3 @@ our proxy model, but we were able to change one line to make it work.
 The problem was that `version.object.__class__` is Question (not registered with
 reversion, caused an error). However, `version.object_version.object.__class__` is
 MultipleChoiceQuestion, which is what we want.
-
-## TODO
-* Exams are supposed to be modular, so distributors should be able to select which modules to include. Because stage 1 (choosing concepts) is not finished, we weren't sure how to implement this yet.
-* optional: auto-delete expired exams. Right now, staff users have access to the CleanUpView, where they can manually delete expired exams.  [This SO post](http://stackoverflow.com/a/11789141) might be a good place to look for tips.
