@@ -139,6 +139,18 @@ reversion, caused an error). However, `version.object_version.object.__class__` 
 MultipleChoiceQuestion, which is what we want.
 
 ## Stage Transitions
+
+An exam can be in one of 3 stages: Development, Distribution, or Closed. An exam can only move forward through these stages, e.g. once an exam is in distribution, it cannot be moved back to the development stage. The `stage` field in the exam model records its stage.
+
+The general workflow is that an exam begins in development, and is edited until it is ready to be distributed, at which point it is **finalized** and made uneditable.  The finalized exam is distributed to students.  To make further revisions, the exam can be copied, essentially creating a "version 2." The new exam is further improved, usually based on results gathered from the old version. Once it is finalized, the old exam should (in most cases) be **closed** so that only the newest version is used.
+
 ### Finalization
+To end the development stage of an exam, an admin will **finalize** the exam. This consists of selecting which questions to include in the finalized version and providing a question order (or deciding to randomize questions). Once the exam has been finalized, it cannot be edited again, ensuring that all distributions of this exam are identical.
+
 ### Closing
+We never want to delete an exam, because we want to be able to view any data associated with old exams. An admin can **close** an exam as a way to make it completely unavailable for development or distribution--a closed exam is esentially "read-only."
+
+Usually, there should only be one exam available for distribution at a time. When a newer exam is finalized, an admin should close older exams.
+
 ### Copying
+To make further improvements to an exam that has already been finalized or closed, an admin can **copy** an exam. This creates a deep copy of the exam and its related questions. The copied exam begins in the development stage.
