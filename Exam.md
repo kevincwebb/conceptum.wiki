@@ -142,7 +142,7 @@ MultipleChoiceQuestion, which is what we want.
 
 An exam can be in one of 3 stages: Development, Distribution, or Closed. An exam can only move forward through these stages, e.g. once an exam is in distribution, it cannot be moved back to the development stage. The `stage` field in the exam model records its stage.
 
-The general workflow is that an exam begins in development, and is edited until it is ready to be distributed, at which point it is **finalized** and made uneditable.  The finalized exam is distributed to students.  To make further revisions, the exam can be copied, essentially creating a "version 2." The new exam is further improved, usually based on results gathered from the old version. Once it is finalized, the old exam should (in most cases) be **closed** so that only the newest version is used.
+The general workflow is that an exam begins in development, and is edited until it is ready to be distributed, at which point it is **finalized** and made uneditable.  The finalized exam is distributed to students.  To make further revisions, the exam can be **copied**, essentially creating a "version 2." The new exam is further improved, usually based on results gathered from the old version. Once it is finalized, the old exam should (in most cases) be **closed** so that only the newest version is used.
 
 ### Finalization
 To end the development stage of an exam, an admin will **finalize** the exam. This consists of selecting which questions to include in the finalized version and providing a question order (or deciding to randomize questions). Once the exam has been finalized, it cannot be edited again, ensuring that all distributions of this exam are identical.
